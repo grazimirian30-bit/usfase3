@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="pt-BR"><head><script src="/_sdk/telemetry_sdk.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>POO com Python — Apostila Completa</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=Fraunces:wght@700;900&amp;family=Space+Mono&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root { --vh: 1vh; --cyan: #22d3ee; --cyan-dim: rgba(6,182,212,0.15); --bg-deep: #060d1a; --bg-card: rgba(15,23,42,0.85); }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--bg-deep); color: #e2e8f0; overflow-x: hidden; }
+    h1, h2, h3 { font-family: 'Fraunces', serif; }
+
+    /* Animated gradient background */
+    .bg-animated {
+      position: fixed; inset: 0; z-index: -1;
+      background: radial-gradient(ellipse 80% 60% at 20% 10%, rgba(6,182,212,0.12) 0%, transparent 60%),
+                  radial-gradient(ellipse 60% 80% at 80% 80%, rgba(139,92,246,0.10) 0%, transparent 60%),
+                  radial-gradient(ellipse 100% 100% at 50% 50%, #060d1a 100%);
+      animation: bgPulse 10s ease-in-out infinite alternate;
+    }
+    @keyframes bgPulse {
+      0% { background-position: 0% 0%, 100% 100%; }
+      100% { background-position: 10% 10%, 90% 90%; }
+    }
+
+    /* Floating orbs */
+    .orb { position: fixed; border-radius: 9999px; filter: blur(80px); pointer-events: none; z-index: -1; animation: orbFloat 12s ease-in-out infinite alternate; }
+    .orb1 { width: 400px; height: 400px; background: rgba(6,182,212,0.08); top: -100px; left: -100px; animation-delay: 0s; }
+    .orb2 { width: 300px; height: 300px; background: rgba(139,92,246,0.08); bottom: 10%; right: -80px; animation-delay: 4s; }
+    .orb3 { width: 250px; height: 250px; background: rgba(16,185,129,0.06); top: 40%; left: 50%; animation-delay: 8s; }
+    @keyframes orbFloat { 0% { transform: translate(0,0) scale(1); } 100% { transform: translate(30px, 40px) scale(1.1); } }
+
+    /* Nav */
+    .nav-bar { position: sticky; top: 0; z-index: 50; background: rgba(6,13,26,0.9); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(34,211,238,0.12); }
+    .nav-menu { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+    .nav-menu.open { max-height: 600px; overflow-y: auto; }
+    .nav-pill { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.3rem 0.75rem; border-radius: 9999px; font-size: 0.7rem; font-weight: 500; background: rgba(34,211,238,0.07); border: 1px solid rgba(34,211,238,0.15); color: #94a3b8; cursor: pointer; transition: all 0.2s; white-space: nowrap; }
+    .nav-pill:hover { background: rgba(34,211,238,0.18); color: #22d3ee; border-color: rgba(34,211,238,0.4); transform: translateY(-1px); }
+
+    /* Hero */
+    .hero-wrap { position: relative; overflow: hidden; min-height: calc(200 * min(var(--vh,1vh),1vh)); display: flex; align-items: center; justify-content: center; }
+    .hero-img-wrap { position: absolute; inset: 0; }
+    .hero-img-wrap img { width: 100%; height: 100%; object-fit: cover; opacity: 0.18; }
+    .hero-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(6,13,26,0.3) 0%, rgba(6,13,26,0.97) 100%); }
+    .hero-content { position: relative; z-index: 10; text-align: center; padding: 2rem 1.5rem 2.5rem; max-width: 52rem; margin: 0 auto; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.3rem 0.9rem; border-radius: 9999px; background: rgba(34,211,238,0.12); border: 1px solid rgba(34,211,238,0.3); color: #22d3ee; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 1rem; }
+    .hero-title { font-size: clamp(2rem, 6vw, 3.8rem); font-weight: 900; line-height: 1.1; background: linear-gradient(135deg, #ffffff 30%, #22d3ee 70%, #a78bfa 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 1.25rem; }
+    .hero-desc { font-size: 1rem; color: #94a3b8; max-width: 36rem; margin: 0 auto; line-height: 1.7; }
+    .hero-stats { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; margin-top: 2rem; }
+    .hero-stat { display: flex; flex-direction: column; align-items: center; gap: 0.15rem; }
+    .hero-stat-num { font-size: 1.5rem; font-weight: 900; font-family: 'Fraunces', serif; color: #22d3ee; }
+    .hero-stat-lbl { font-size: 0.65rem; color: #64748b; text-transform: uppercase; letter-spacing: 0.08em; }
+    .scroll-hint { margin-top: 2.5rem; animation: bounce 2s infinite; }
+    @keyframes bounce { 0%,100%{transform:translateY(0);} 50%{transform:translateY(6px);} }
+
+    /* Progress bar */
+    .progress-bar-wrap { background: rgba(15,23,42,0.8); border-bottom: 1px solid rgba(34,211,238,0.08); padding: 0.35rem 1rem; position: sticky; top: 56px; z-index: 40; backdrop-filter: blur(12px); }
+    .progress-track { height: 2px; background: rgba(255,255,255,0.06); border-radius: 9999px; overflow: hidden; max-width: 64rem; margin: 0 auto; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, #22d3ee, #a78bfa); border-radius: 9999px; transition: width 0.4s ease; width: 0%; }
+    .progress-label { display: flex; justify-content: space-between; font-size: 0.65rem; color: #475569; max-width: 64rem; margin: 0.15rem auto 0; }
+
+    /* Module card */
+    .module-card { background: rgba(15,23,42,0.7); border: 1px solid rgba(34,211,238,0.1); border-radius: 1.25rem; overflow: hidden; transition: border-color 0.3s, box-shadow 0.3s; backdrop-filter: blur(10px); }
+    .module-card:hover { border-color: rgba(34,211,238,0.25); box-shadow: 0 0 30px rgba(34,211,238,0.06); }
+    .module-card.open { border-color: rgba(34,211,238,0.3); box-shadow: 0 0 40px rgba(34,211,238,0.08); }
+    .module-header { width: 100%; display: flex; align-items: center; gap: 0.85rem; padding: 1rem 1.25rem; text-align: left; cursor: pointer; transition: background 0.2s; background: transparent; border: none; color: inherit; }
+    .module-header:hover { background: rgba(34,211,238,0.04); }
+    .module-num { min-width: 2.2rem; height: 2.2rem; display: flex; align-items: center; justify-content: center; border-radius: 0.6rem; background: linear-gradient(135deg, rgba(34,211,238,0.2), rgba(139,92,246,0.15)); border: 1px solid rgba(34,211,238,0.2); color: #22d3ee; font-weight: 800; font-size: 0.8rem; flex-shrink: 0; }
+    .module-title-text { flex: 1; font-weight: 600; font-size: 0.9rem; color: #e2e8f0; }
+    .module-chevron { width: 1rem; height: 1rem; color: #475569; flex-shrink: 0; transition: transform 0.35s; }
+    .module-card.open .module-chevron { transform: rotate(180deg); color: #22d3ee; }
+
+    .module-content { max-height: 0; overflow: hidden; transition: max-height 0.55s cubic-bezier(0.4,0,0.2,1); }
+    .module-content.open { max-height: 14000px; }
+    .module-inner { padding: 0 1.25rem 1.5rem; }
+
+    /* Content description */
+    .module-desc { font-size: 0.875rem; color: #94a3b8; line-height: 1.75; margin-bottom: 1.25rem; padding: 0.875rem 1rem; background: rgba(34,211,238,0.04); border-left: 3px solid rgba(34,211,238,0.35); border-radius: 0 0.5rem 0.5rem 0; }
+
+    /* Steps */
+    .steps-label { display: flex; align-items: center; gap: 0.4rem; font-size: 0.78rem; font-weight: 700; color: #22d3ee; margin-bottom: 0.75rem; text-transform: uppercase; letter-spacing: 0.07em; }
+    .step-row { display: flex; gap: 0.75rem; align-items: flex-start; margin-bottom: 0.875rem; }
+    .step-num { min-width: 1.65rem; height: 1.65rem; display: flex; align-items: center; justify-content: center; border-radius: 9999px; background: rgba(34,211,238,0.15); color: #22d3ee; font-weight: 800; font-size: 0.7rem; flex-shrink: 0; border: 1px solid rgba(34,211,238,0.25); }
+    .step-txt { font-size: 0.83rem; color: #cbd5e1; line-height: 1.6; }
+    pre { background: #0a1628; border: 1px solid rgba(34,211,238,0.12); border-radius: 0.75rem; padding: 0.875rem 1rem; overflow-x: auto; font-size: 0.78rem; line-height: 1.65; margin-top: 0.5rem; }
+    code { color: #a5f3fc; font-family: 'Space Mono', monospace; }
+
+    /* Result box */
+    .result-box { background: rgba(6,78,59,0.35); border: 1px solid rgba(16,185,129,0.25); border-radius: 0.75rem; padding: 0.875rem 1rem; margin-top: 0.875rem; }
+    .result-label { font-size: 0.7rem; font-weight: 700; color: #34d399; text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 0.4rem; }
+    .result-box pre { background: transparent; border: none; padding: 0; margin: 0; }
+    .result-box code { color: #6ee7b7; }
+
+    /* Project box */
+    .project-box { margin-top: 0.875rem; padding: 0.875rem 1rem; background: rgba(249,115,22,0.07); border: 1px solid rgba(249,115,22,0.2); border-radius: 0.75rem; font-size: 0.83rem; color: #fb923c; line-height: 1.6; }
+
+    /* Completed badge on header */
+    .done-badge { font-size: 0.6rem; font-weight: 700; padding: 0.15rem 0.5rem; border-radius: 9999px; background: rgba(34,197,94,0.15); border: 1px solid rgba(34,197,94,0.3); color: #4ade80; display: none; }
+    .module-card.done .done-badge { display: inline-block; }
+    .module-card.done .module-num { background: linear-gradient(135deg, rgba(34,197,94,0.25), rgba(16,185,129,0.15)); border-color: rgba(34,197,94,0.3); color: #4ade80; }
+
+    /* Quiz */
+    .quiz-section { margin: 2.5rem auto 0; max-width: 56rem; padding: 0 1rem 1.5rem; }
+    .quiz-title { font-size: 1.6rem; font-weight: 900; color: #22d3ee; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
+    .quiz-card { background: rgba(15,23,42,0.7); border: 1px solid rgba(34,211,238,0.1); border-radius: 1rem; padding: 0.875rem 1.1rem; cursor: pointer; transition: border-color 0.2s, box-shadow 0.2s; backdrop-filter: blur(8px); }
+    .quiz-card:hover { border-color: rgba(34,211,238,0.25); box-shadow: 0 0 20px rgba(34,211,238,0.05); }
+    .quiz-q { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; }
+    .quiz-q-text { font-size: 0.85rem; color: #e2e8f0; flex: 1; }
+    .quiz-q-num { color: #22d3ee; font-weight: 700; }
+    .quiz-ans { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; }
+    .quiz-ans.open { max-height: 200px; }
+    .quiz-ans-inner { padding-top: 0.625rem; font-size: 0.82rem; color: #34d399; border-top: 1px solid rgba(34,211,238,0.1); margin-top: 0.5rem; }
+
+    /* Footer */
+    .footer-section { text-align: center; padding: 3.5rem 1.5rem; }
+    .trophy-icon { font-size: 3.5rem; display: block; margin-bottom: 1rem; animation: trophyPop 2s ease infinite alternate; }
+    @keyframes trophyPop { 0%{transform:scale(1) rotate(-3deg);} 100%{transform:scale(1.1) rotate(3deg);} }
+
+    /* Fade-in */
+    .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.55s ease, transform 0.55s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* Divider */
+    .cyan-divider { height: 1px; background: linear-gradient(90deg, transparent, rgba(34,211,238,0.25), transparent); margin: 0.25rem 0; }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 4px; }
+    ::-webkit-scrollbar-track { background: rgba(15,23,42,0.5); }
+    ::-webkit-scrollbar-thumb { background: rgba(34,211,238,0.25); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(34,211,238,0.5); }
+
+    @media (max-width: 640px) {
+      .hero-stats { gap: 1rem; }
+      .module-header { padding: 0.875rem 1rem; }
+      .module-inner { padding: 0 1rem 1.25rem; }
+      pre { font-size: 0.72rem; }
+    }
+  </style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="/_sdk/resizing_sdk.js" type="text/javascript"></script>
+ </head>
+ <body data-template-id="__page-root" class="min-h-screen w-full" style="background: rgb(6, 13, 26);">
+  <!-- Animated BG -->
+  <div class="bg-animated"></div>
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div><!-- Nav -->
+  <nav class="nav-bar">
+   <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+    <span data-template-id="nav-title" class="canva-text text-cyan-400 font-bold text-sm truncate" style="color: rgb(34, 211, 238); font-weight: 700; font-style: normal; font-size: 14px;">POO com Python</span> <button id="nav-toggle" class="text-slate-300 p-2 rounded-lg hover:bg-slate-700/50 transition-colors" aria-label="Menu de módulos"> <i data-lucide="menu" class="w-5 h-5"></i> </button>
+   </div>
+   <div id="nav-menu" class="nav-menu px-4 pb-0">
+    <div id="nav-links" class="flex flex-wrap gap-1.5 pb-3 pt-1"></div>
+   </div>
+  </nav><!-- Hero -->
+  <header class="hero-wrap">
+   <div class="hero-img-wrap">
+    <img data-template-id="hero-image" class="canva-image" loading="lazy" src="https://images.pexels.com/photos/97077/pexels-photo-97077.jpeg" alt="Dynamic abstract background featuring computer code in focus with blurred effect.">
+   </div>
+   <div class="hero-overlay"></div>
+   <div class="hero-content">
+    <div class="hero-badge"><i data-lucide="zap" class="w-3 h-3"></i><span data-template-id="hero-subtitle" class="canva-text" style="color: rgb(34, 211, 238); font-weight: 700; font-style: normal; font-size: 11px;">Apostila Completa</span>
+    </div>
+    <h1 data-template-id="hero-title" class="hero-title canva-text" style="font-weight: 900; font-style: normal; font-size: 42px;">Programação Orientada a Objetos com Python</h1>
+    <p data-template-id="hero-desc" class="hero-desc canva-text" style="color: rgb(148, 163, 184); font-weight: 400; font-style: normal; font-size: 16px;">Do zero ao avançado: 20 módulos interativos, exemplos práticos e simulado completo para dominar os 4 pilares da POO.</p>
+    <div class="hero-stats">
+     <div class="hero-stat"><span class="hero-stat-num">20</span><span class="hero-stat-lbl">Módulos</span>
+     </div>
+     <div class="hero-stat"><span class="hero-stat-num">20</span><span class="hero-stat-lbl">Questões</span>
+     </div>
+     <div class="hero-stat"><span class="hero-stat-num">100+</span><span class="hero-stat-lbl">Exemplos</span>
+     </div>
+     <div class="hero-stat"><span class="hero-stat-num">4</span><span class="hero-stat-lbl">Pilares POO</span>
+     </div>
+    </div>
+    <div class="scroll-hint">
+     <i data-lucide="chevrons-down" class="w-6 h-6 text-cyan-500/60 mx-auto"></i>
+    </div>
+   </div>
+  </header><!-- Progress -->
+  <div class="progress-bar-wrap">
+   <div class="progress-track">
+    <div class="progress-fill" id="progress-fill"></div>
+   </div>
+   <div class="progress-label"><span id="progress-label-text">0 de 20 módulos concluídos</span><span id="progress-pct">0%</span>
+   </div>
+  </div><!-- Modules -->
+  <main class="max-w-4xl mx-auto px-4 py-8 space-y-3" id="modules-container"></main><!-- Footer -->
+  <footer class="footer-section">
+   <span class="trophy-icon">🏆</span>
+   <h2 data-template-id="congrats-title" class="canva-text text-2xl font-bold mb-3" style="color: rgb(226, 232, 240); font-weight: 700; font-style: normal; font-size: 24px;">Parabéns, você chegou ao fim! 🎉</h2>
+   <p data-template-id="congrats-text" class="canva-text max-w-2xl mx-auto text-slate-400 text-sm leading-relaxed" style="color: rgb(148, 163, 184); font-weight: 400; font-style: normal; font-size: 14px;">Você estudou os 20 módulos de POO com Python — desde a introdução até projetos completos. Continue praticando, construindo e evoluindo!</p>
+  </footer>
+  <script src="/_sdk/editing_sdk.js"></script>
+  <script>
+const modules = [
+  { title:"1. Introdução à POO", content:"A Programação Orientada a Objetos organiza código em torno de objetos — entidades que combinam dados (atributos) e comportamentos (métodos).",
+    steps:[
+      {txt:"Crie um arquivo chamado <code>intro.py</code>", code:null},
+      {txt:"Defina uma classe simples com <code>class</code>", code:"class Retangulo:\n    pass"},
+      {txt:"Adicione o método <code>__init__</code> para receber largura e altura", code:"class Retangulo:\n    def __init__(self, largura, altura):\n        self.largura = largura\n        self.altura = altura"},
+      {txt:"Adicione um método para calcular a área", code:"class Retangulo:\n    def __init__(self, largura, altura):\n        self.largura = largura\n        self.altura = altura\n\n    def area(self):\n        return self.largura * self.altura"},
+      {txt:"Crie um objeto e imprima o resultado", code:"r = Retangulo(5, 3)\nprint(r.area())"}
+    ],
+    result:"15",
+    project:"📌 Projeto: Crie uma classe 'Livro' com atributos (título, autor, páginas) e método para exibir informações." },
+  { title:"2. Classes", content:"Uma classe é um modelo (blueprint) para criar objetos. Ela define quais atributos e métodos os objetos terão.",
+    steps:[
+      {txt:"Defina a classe <code>Carro</code> com atributo de classe <code>rodas = 4</code>", code:"class Carro:\n    rodas = 4"},
+      {txt:"Adicione <code>__init__</code> com marca, modelo e ano", code:"class Carro:\n    rodas = 4\n\n    def __init__(self, marca, modelo, ano):\n        self.marca = marca\n        self.modelo = modelo\n        self.ano = ano"},
+      {txt:"Adicione método <code>descricao</code>", code:"    def descricao(self):\n        return f'{self.marca} {self.modelo} ({self.ano})'"},
+      {txt:"Teste criando um objeto", code:"c = Carro('Toyota', 'Corolla', 2023)\nprint(c.descricao())\nprint(f'Rodas: {c.rodas}')"}
+    ],
+    result:"Toyota Corolla (2023)\nRodas: 4",
+    project:"📌 Projeto: Crie uma classe 'Estudante' com atributos e método para mudar de semestre." },
+  { title:"3. Objetos", content:"Um objeto é uma instância de uma classe — algo concreto na memória com seus próprios valores.",
+    steps:[
+      {txt:"Use a classe Carro já criada", code:null},
+      {txt:"Crie múltiplos objetos", code:"carro1 = Carro('Toyota', 'Corolla', 2023)\ncarro2 = Carro('Honda', 'Civic', 2022)"},
+      {txt:"Acesse atributos e métodos de cada um", code:"print(carro1.descricao())\nprint(carro2.marca)"}
+    ],
+    result:"Toyota Corolla (2023)\nHonda",
+    project:"📌 Projeto: Crie múltiplas instâncias de 'Produto' e exiba em um loop." },
+  { title:"4. Atributos", content:"Atributos são as características de um objeto. Existem atributos de instância (únicos) e de classe (compartilhados).",
+    steps:[
+      {txt:"Defina classe <code>Pessoa</code> com atributo de classe", code:"class Pessoa:\n    especie = 'Homo sapiens'"},
+      {txt:"Adicione atributos de instância no <code>__init__</code>", code:"    def __init__(self, nome, idade):\n        self.nome = nome\n        self.idade = idade"},
+      {txt:"Teste a diferença", code:"p1 = Pessoa('Ana', 25)\np2 = Pessoa('Carlos', 30)\nprint(p1.especie)  # compartilhado\nprint(p2.nome)     # único"}
+    ],
+    result:"Homo sapiens\nCarlos",
+    project:"📌 Projeto: Crie classe 'Funcionário' e teste atributos de instância vs classe." },
+  { title:"5. Métodos", content:"Métodos são funções dentro de uma classe que descrevem ações dos objetos. O primeiro parâmetro é sempre <code>self</code>.",
+    steps:[
+      {txt:"Crie classe <code>ContaBancaria</code>", code:"class ContaBancaria:\n    def __init__(self, titular, saldo=0):\n        self.titular = titular\n        self.saldo = saldo"},
+      {txt:"Adicione método <code>depositar</code>", code:"    def depositar(self, valor):\n        self.saldo += valor\n        return f'Depósito: R${valor}. Saldo: R${self.saldo}'"},
+      {txt:"Adicione método <code>sacar</code> com validação", code:"    def sacar(self, valor):\n        if valor <= self.saldo:\n            self.saldo -= valor\n            return f'Saque: R${valor}'\n        return 'Saldo insuficiente'"},
+      {txt:"Teste os métodos", code:"conta = ContaBancaria('Maria')\nprint(conta.depositar(500))\nprint(conta.sacar(200))\nprint(conta.sacar(400))"}
+    ],
+    result:"Depósito: R$500. Saldo: R$500\nSaque: R$200\nSaldo insuficiente",
+    project:"📌 Projeto: Implemente 'Calculadora' com métodos para +, -, *, /." },
+  { title:"6. O método __init__", content:"O <code>__init__</code> é o construtor — chamado automaticamente ao criar um objeto para inicializar atributos.",
+    steps:[
+      {txt:"Crie classe <code>Livro</code> com __init__ completo", code:"class Livro:\n    def __init__(self, titulo, autor, paginas):\n        self.titulo = titulo\n        self.autor = autor\n        self.paginas = paginas\n        self.pagina_atual = 0"},
+      {txt:"Adicione método <code>ler</code>", code:"    def ler(self, qtd):\n        self.pagina_atual = min(self.pagina_atual + qtd, self.paginas)\n        return f'Página {self.pagina_atual}/{self.paginas}'"},
+      {txt:"Teste", code:"livro = Livro('Python Pro', 'João', 300)\nprint(livro.ler(50))\nprint(livro.ler(30))"}
+    ],
+    result:"Página 50/300\nPágina 80/300",
+    project:"📌 Projeto: Crie classe 'Filme' com __init__ que receba título, ano, duração e diretor." },
+  { title:"7. Encapsulamento", content:"Encapsulamento esconde detalhes internos. Em Python: _ (protegido) e __ (privado).",
+    steps:[
+      {txt:"Crie classe com atributo privado", code:"class Banco:\n    def __init__(self):\n        self.__saldo = 0"},
+      {txt:"Adicione property para leitura controlada", code:"    @property\n    def saldo(self):\n        return self.__saldo"},
+      {txt:"Adicione setter com validação", code:"    @saldo.setter\n    def saldo(self, valor):\n        if valor >= 0:\n            self.__saldo = valor\n        else:\n            print('Erro: valor negativo!')"},
+      {txt:"Teste o encapsulamento", code:"b = Banco()\nb.saldo = 1000\nprint(b.saldo)\nb.saldo = -50"}
+    ],
+    result:"1000\nErro: valor negativo!",
+    project:"📌 Projeto: Crie classe 'Conta' com atributos privados e validação." },
+  { title:"8. Herança", content:"Herança permite que uma classe filha herde atributos e métodos da classe pai.",
+    steps:[
+      {txt:"Crie classe pai <code>Animal</code>", code:"class Animal:\n    def __init__(self, nome, som):\n        self.nome = nome\n        self.som = som\n\n    def falar(self):\n        return f'{self.nome} faz {self.som}'"},
+      {txt:"Crie classe filha <code>Cachorro</code> usando <code>super()</code>", code:"class Cachorro(Animal):\n    def __init__(self, nome):\n        super().__init__(nome, 'Au au')\n\n    def buscar(self):\n        return f'{self.nome} buscou a bola!'"},
+      {txt:"Teste herança", code:"rex = Cachorro('Rex')\nprint(rex.falar())\nprint(rex.buscar())"}
+    ],
+    result:"Rex faz Au au\nRex buscou a bola!",
+    project:"📌 Projeto: Crie hierarquia com 'Veiculo', 'Carro' e 'Bicicleta'." },
+  { title:"9. Polimorfismo", content:"Polimorfismo permite que objetos de classes diferentes respondam ao mesmo método de formas diferentes.",
+    steps:[
+      {txt:"Crie classe base <code>Forma</code>", code:"class Forma:\n    def area(self):\n        pass"},
+      {txt:"Crie subclasses com implementações diferentes", code:"class Circulo(Forma):\n    def __init__(self, raio):\n        self.raio = raio\n    def area(self):\n        return 3.14159 * self.raio ** 2\n\nclass Quadrado(Forma):\n    def __init__(self, lado):\n        self.lado = lado\n    def area(self):\n        return self.lado ** 2"},
+      {txt:"Use polimorfismo em um loop", code:"formas = [Circulo(5), Quadrado(4)]\nfor f in formas:\n    print(f'{type(f).__name__}: {f.area():.2f}')"}
+    ],
+    result:"Circulo: 78.54\nQuadrado: 16.00",
+    project:"📌 Projeto: Implemente polimorfismo com 'som()' em Gato, Cachorro e Passaro." },
+  { title:"10. Abstração", content:"Abstração representa apenas o essencial. Use o módulo <code>abc</code> para criar classes abstratas.",
+    steps:[
+      {txt:"Importe ABC e abstractmethod", code:"from abc import ABC, abstractmethod"},
+      {txt:"Crie classe abstrata", code:"class Veiculo(ABC):\n    @abstractmethod\n    def ligar(self):\n        pass\n\n    @abstractmethod\n    def desligar(self):\n        pass"},
+      {txt:"Implemente na subclasse", code:"class Moto(Veiculo):\n    def ligar(self):\n        return 'Moto ligada!'\n    def desligar(self):\n        return 'Moto desligada!'"},
+      {txt:"Teste (e veja que não pode instanciar a abstrata)", code:"m = Moto()\nprint(m.ligar())\n# v = Veiculo()  # TypeError!"}
+    ],
+    result:"Moto ligada!",
+    project:"📌 Projeto: Crie classe abstrata 'Instrumento' e subclasses 'Guitarra' e 'Piano'." },
+  { title:"11. Classes Abstratas", content:"Classes abstratas definem métodos que DEVEM ser implementados pelas filhas — um contrato obrigatório.",
+    steps:[
+      {txt:"Crie classe abstrata <code>Funcionario</code>", code:"from abc import ABC, abstractmethod\n\nclass Funcionario(ABC):\n    def __init__(self, nome, salario):\n        self.nome = nome\n        self.salario = salario\n\n    @abstractmethod\n    def calcular_bonus(self):\n        pass"},
+      {txt:"Implemente subclasses", code:"class Gerente(Funcionario):\n    def calcular_bonus(self):\n        return self.salario * 0.3\n\nclass Dev(Funcionario):\n    def calcular_bonus(self):\n        return self.salario * 0.2"},
+      {txt:"Teste", code:"g = Gerente('Ana', 10000)\nd = Dev('Carlos', 8000)\nprint(f'{g.nome}: R${g.calcular_bonus()}')\nprint(f'{d.nome}: R${d.calcular_bonus()}')"}
+    ],
+    result:"Ana: R$3000.0\nCarlos: R$1600.0",
+    project:"📌 Projeto: Crie classe abstrata 'Pagamento' com subclasses 'Pix' e 'Cartao'." },
+  { title:"12. Interfaces", content:"Em Python simulamos interfaces usando classes abstratas onde TODOS os métodos são abstratos.",
+    steps:[
+      {txt:"Defina a interface", code:"from abc import ABC, abstractmethod\n\nclass Exportavel(ABC):\n    @abstractmethod\n    def exportar_pdf(self):\n        pass\n    @abstractmethod\n    def exportar_csv(self):\n        pass"},
+      {txt:"Implemente", code:"class Relatorio(Exportavel):\n    def exportar_pdf(self):\n        return 'PDF gerado!'\n    def exportar_csv(self):\n        return 'CSV gerado!'"},
+      {txt:"Teste", code:"r = Relatorio()\nprint(r.exportar_pdf())\nprint(r.exportar_csv())"}
+    ],
+    result:"PDF gerado!\nCSV gerado!",
+    project:"📌 Projeto: Crie interface 'Busca' e implemente em 'BuscaBD' e 'BuscaAPI'." },
+  { title:"13. Associação", content:"Associação é um relacionamento entre objetos onde ambos existem independentemente.",
+    steps:[
+      {txt:"Crie duas classes independentes", code:"class Professor:\n    def __init__(self, nome):\n        self.nome = nome\n\nclass Turma:\n    def __init__(self, codigo):\n        self.codigo = codigo\n        self.professor = None\n\n    def atribuir_professor(self, prof):\n        self.professor = prof"},
+      {txt:"Associe os objetos", code:"prof = Professor('Maria')\nturma = Turma('POO-2024')\nturma.atribuir_professor(prof)\nprint(f'Turma {turma.codigo} — Prof. {turma.professor.nome}')"}
+    ],
+    result:"Turma POO-2024 — Prof. Maria",
+    project:"📌 Projeto: Modele associação entre 'Paciente' e 'Clinica'." },
+  { title:"14. Agregação", content:"Agregação: relação 'tem um' onde as partes existem independentemente do todo.",
+    steps:[
+      {txt:"Crie partes independentes", code:"class Jogador:\n    def __init__(self, nome):\n        self.nome = nome"},
+      {txt:"Crie o todo que agrega as partes", code:"class Time:\n    def __init__(self, nome):\n        self.nome = nome\n        self.jogadores = []\n\n    def adicionar(self, jogador):\n        self.jogadores.append(jogador)"},
+      {txt:"Teste — partes sobrevivem sem o todo", code:"j1 = Jogador('Neymar')\nj2 = Jogador('Vini Jr')\ntime = Time('Brasil')\ntime.adicionar(j1)\ntime.adicionar(j2)\nprint(f'{time.nome}: {[j.nome for j in time.jogadores]}')\ndel time\nprint(j1.nome)  # ainda existe!"}
+    ],
+    result:"Brasil: ['Neymar', 'Vini Jr']\nNeymar",
+    project:"📌 Projeto: Implemente 'Biblioteca' que agrega 'Livros'." },
+  { title:"15. Composição", content:"Composição: relação forte onde as partes NÃO existem sem o todo.",
+    steps:[
+      {txt:"Crie classe dependente (parte)", code:"class Motor:\n    def __init__(self, potencia):\n        self.potencia = potencia"},
+      {txt:"Crie classe que compõe a parte internamente", code:"class Carro:\n    def __init__(self, marca, potencia):\n        self.marca = marca\n        self.motor = Motor(potencia)  # criado dentro!\n\n    def info(self):\n        return f'{self.marca} — {self.motor.potencia}cv'"},
+      {txt:"Teste", code:"c = Carro('BMW', 300)\nprint(c.info())"}
+    ],
+    result:"BMW — 300cv",
+    project:"📌 Projeto: Crie 'Casa' que compõe 'Comodos'." },
+  { title:"16. Métodos Estáticos", content:"@staticmethod não acessa self nem cls — são funções utilitárias no contexto da classe.",
+    steps:[
+      {txt:"Defina métodos estáticos", code:"class Matematica:\n    @staticmethod\n    def somar(a, b):\n        return a + b\n\n    @staticmethod\n    def eh_par(n):\n        return n % 2 == 0"},
+      {txt:"Chame sem criar objeto", code:"print(Matematica.somar(3, 7))\nprint(Matematica.eh_par(4))"}
+    ],
+    result:"10\nTrue",
+    project:"📌 Projeto: Crie 'Conversor' com @staticmethod para temperatura C↔F." },
+  { title:"17. Métodos de Classe", content:"@classmethod recebe cls como primeiro parâmetro — útil para construtores alternativos.",
+    steps:[
+      {txt:"Defina classe com @classmethod", code:"class Pizza:\n    tamanhos = {'P': 20, 'M': 30, 'G': 40}\n\n    def __init__(self, sabor, tamanho):\n        self.sabor = sabor\n        self.tamanho = tamanho\n\n    @classmethod\n    def margherita_grande(cls):\n        return cls('Margherita', 'G')"},
+      {txt:"Use o construtor alternativo", code:"p = Pizza.margherita_grande()\nprint(f'{p.sabor} — Tamanho {p.tamanho} ({Pizza.tamanhos[p.tamanho]}cm)')"}
+    ],
+    result:"Margherita — Tamanho G (40cm)",
+    project:"📌 Projeto: Use @classmethod para construtores alternativos em 'Retangulo'." },
+  { title:"18. Tratamento de Exceções", content:"try/except permite capturar e tratar erros em tempo de execução sem quebrar o programa.",
+    steps:[
+      {txt:"Crie classe com tratamento de erro", code:"class Divisor:\n    @staticmethod\n    def dividir(a, b):\n        try:\n            resultado = a / b\n        except ZeroDivisionError:\n            return 'Erro: divisão por zero!'\n        except TypeError:\n            return 'Erro: tipo inválido!'\n        else:\n            return f'Resultado: {resultado}'\n        finally:\n            print('Operação finalizada.')"},
+      {txt:"Teste com diferentes valores", code:"print(Divisor.dividir(10, 2))\nprint(Divisor.dividir(10, 0))"}
+    ],
+    result:"Operação finalizada.\nResultado: 5.0\nOperação finalizada.\nErro: divisão por zero!",
+    project:"📌 Projeto: Crie 'ValidadorIdade' com exceção customizada se idade < 0." },
+  { title:"19. Projeto Final", content:"Integre todos os conceitos: classes, herança, polimorfismo, encapsulamento, composição e exceções.",
+    steps:[
+      {txt:"Crie classe abstrata <code>Produto</code>", code:"from abc import ABC, abstractmethod\n\nclass Produto(ABC):\n    def __init__(self, nome, preco):\n        self._nome = nome\n        self._preco = preco\n\n    @abstractmethod\n    def desconto(self):\n        pass\n\n    @property\n    def preco_final(self):\n        return self._preco - self.desconto()"},
+      {txt:"Crie subclasses com descontos diferentes", code:"class Eletronico(Produto):\n    def desconto(self):\n        return self._preco * 0.1\n\nclass Roupa(Produto):\n    def desconto(self):\n        return self._preco * 0.2"},
+      {txt:"Teste polimorfismo", code:"produtos = [Eletronico('Notebook', 5000), Roupa('Camisa', 200)]\nfor p in produtos:\n    print(f'{p._nome}: R${p.preco_final:.2f}')"}
+    ],
+    result:"Notebook: R$4500.00\nCamisa: R$160.00",
+    project:"📌 Projeto: Crie sistema 'Loja' com carrinho e cálculo de total com descontos." },
+  { title:"20. Revisão e Simulado", content:"Revisão dos 4 pilares: Encapsulamento, Herança, Polimorfismo e Abstração.",
+    steps:[
+      {txt:"Relembre os 4 pilares", code:"# 1. Encapsulamento → Proteger dados\n# 2. Herança → Reutilizar código\n# 3. Polimorfismo → Flexibilidade\n# 4. Abstração → Simplificar"},
+      {txt:"Teste rápido: identifique o pilar usado", code:"# Qual pilar?\nclass A(ABC):\n    @abstractmethod\n    def m(self): pass\n# Resposta: Abstração!"}
+    ],
+    result:"(Reflexão pessoal — teste seus conhecimentos no simulado abaixo!)",
+    project:"📌 Projeto: Integre todos os 20 módulos em um sistema de gerenciamento." }
+];
+
+const questions = [
+  {q:"O que é uma Classe?",a:"Modelo (blueprint) para criar objetos."},
+  {q:"O que é um Objeto?",a:"Instância concreta de uma classe."},
+  {q:"O que são Atributos?",a:"Características/dados de um objeto."},
+  {q:"O que são Métodos?",a:"Funções que definem ações do objeto."},
+  {q:"Para que serve o __init__?",a:"Inicializar atributos ao criar o objeto."},
+  {q:"O que representa self?",a:"Referência ao próprio objeto (instância atual)."},
+  {q:"O que representa cls?",a:"Referência à classe em @classmethod."},
+  {q:"O que é Encapsulamento?",a:"Princípio de proteger dados internos do objeto."},
+  {q:"O que é Herança?",a:"Mecanismo de reutilização entre classes (hierarquia)."},
+  {q:"O que é Polimorfismo?",a:"Mesmo método com comportamentos diferentes por classe."},
+  {q:"O que é Abstração?",a:"Representar apenas o essencial, escondendo complexidade."},
+  {q:"O que é uma Classe Abstrata?",a:"Classe que não pode ser instanciada e define contratos."},
+  {q:"Para que serve o módulo abc?",a:"Criar classes abstratas e métodos abstratos em Python."},
+  {q:"O que é Associação?",a:"Relacionamento entre objetos independentes."},
+  {q:"O que é Agregação?",a:"Relação 'tem um' com independência de ciclo de vida."},
+  {q:"O que é Composição?",a:"Relação 'tem um' com dependência de ciclo de vida."},
+  {q:"Quando usar @staticmethod?",a:"Quando o método não precisa de self nem cls."},
+  {q:"Quando usar @classmethod?",a:"Quando o método precisa acessar a classe (cls)."},
+  {q:"O que é uma exceção?",a:"Erro ocorrido em tempo de execução."},
+  {q:"Quais são os 4 pilares da POO?",a:"Encapsulamento, Herança, Polimorfismo e Abstração."}
+];
+
+let completedModules = new Set();
+
+function updateProgress() {
+  const pct = Math.round((completedModules.size / modules.length) * 100);
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('progress-label-text').textContent = completedModules.size + ' de ' + modules.length + ' módulos concluídos';
+  document.getElementById('progress-pct').textContent = pct + '%';
+}
+
+const container = document.getElementById('modules-container');
+modules.forEach((m, i) => {
+  const div = document.createElement('div');
+  div.className = 'fade-in module-card';
+
+  let stepsHtml = '';
+  m.steps.forEach((s, si) => {
+    stepsHtml += `<div class="step-row"><span class="step-num">${si+1}</span><div class="flex-1"><p class="step-txt">${s.txt}</p>${s.code ? `<pre><code>${s.code.replace(/</g,'&lt;').replace(/>/g,'&gt;')}</code></pre>` : ''}</div></div>`;
+  });
+
+  div.innerHTML = `
+    <button class="module-header" aria-expanded="false" data-idx="${i}">
+      <span class="module-num">${i+1}</span>
+      <span class="module-title-text">${m.title}</span>
+      <span class="done-badge">✓ Feito</span>
+      <i data-lucide="chevron-down" class="module-chevron"></i>
+    </button>
+    <div class="module-content">
+      <div class="module-inner">
+        <p class="module-desc">${m.content}</p>
+        <div class="steps-label"><i data-lucide="footprints" class="w-3.5 h-3.5"></i> Passo a Passo</div>
+        ${stepsHtml}
+        <div class="result-box">
+          <div class="result-label">✅ Resultado esperado</div>
+          <pre><code>${m.result.replace(/</g,'&lt;').replace(/>/g,'&gt;')}</code></pre>
+        </div>
+        <div class="project-box">${m.project}</div>
+        <button class="mt-4 w-full py-2 rounded-xl text-sm font-semibold border border-emerald-500/30 text-emerald-400 bg-emerald-500/08 hover:bg-emerald-500/15 transition-colors mark-done-btn" data-idx="${i}">
+          Marcar como concluído ✓
+        </button>
+      </div>
+    </div>
+  `;
+  container.appendChild(div);
+});
+
+// Quiz section
+const quizSection = document.createElement('div');
+quizSection.className = 'fade-in quiz-section';
+quizSection.innerHTML = `
+  <div class="cyan-divider mb-6"></div>
+  <div class="quiz-title"><span>📝</span> Simulado — 20 Questões</div>
+  <div id="quiz-list" class="space-y-2"></div>
+`;
+container.parentNode.insertBefore(quizSection, container.nextSibling);
+
+const ql = quizSection.querySelector('#quiz-list');
+questions.forEach((item, i) => {
+  const d = document.createElement('div');
+  d.className = 'quiz-card';
+  d.innerHTML = `
+    <div class="quiz-q">
+      <span class="quiz-q-text"><span class="quiz-q-num">${i+1}.</span> ${item.q}</span>
+      <i data-lucide="chevron-down" class="w-4 h-4 text-slate-500 shrink-0 transition-transform"></i>
+    </div>
+    <div class="quiz-ans"><div class="quiz-ans-inner">${item.a}</div></div>
+  `;
+  d.addEventListener('click', () => {
+    const ans = d.querySelector('.quiz-ans');
+    const ic = d.querySelector('[data-lucide]');
+    ans.classList.toggle('open');
+    ic.style.transform = ans.classList.contains('open') ? 'rotate(180deg)' : '';
+  });
+  ql.appendChild(d);
+});
+
+// Module toggle
+container.addEventListener('click', e => {
+  const btn = e.target.closest('.module-header');
+  const doneBtn = e.target.closest('.mark-done-btn');
+
+  if (doneBtn) {
+    e.stopPropagation();
+    const idx = parseInt(doneBtn.dataset.idx);
+    const card = container.children[idx];
+    completedModules.add(idx);
+    card.classList.add('done');
+    doneBtn.textContent = '✓ Concluído!';
+    doneBtn.disabled = true;
+    doneBtn.style.opacity = '0.5';
+    updateProgress();
+    return;
+  }
+
+  if (btn) {
+    const card = btn.closest('.module-card');
+    const content = btn.nextElementSibling;
+    const isOpen = content.classList.toggle('open');
+    card.classList.toggle('open', isOpen);
+    btn.setAttribute('aria-expanded', isOpen);
+  }
+});
+
+// Nav
+const navToggle = document.getElementById('nav-toggle');
+const navMenu = document.getElementById('nav-menu');
+navToggle.addEventListener('click', () => navMenu.classList.toggle('open'));
+
+const navLinks = document.getElementById('nav-links');
+modules.forEach((m, i) => {
+  const btn = document.createElement('button');
+  btn.className = 'nav-pill';
+  btn.innerHTML = `<span style="color:#22d3ee;font-weight:800">${i+1}</span> ${m.title.replace(/^\d+\.\s*/,'')}`;
+  btn.addEventListener('click', () => {
+    navMenu.classList.remove('open');
+    const target = container.children[i];
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const content = target.querySelector('.module-content');
+    if (!content.classList.contains('open')) target.querySelector('.module-header').click();
+  });
+  navLinks.appendChild(btn);
+});
+
+// Intersection observer
+const obs = new IntersectionObserver(entries => entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); }), { threshold: 0.08 });
+document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+
+lucide.createIcons();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a117cf99833fb284',t:'MTc4MjQzMDc2MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script>
+</body></html>

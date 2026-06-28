@@ -1,0 +1,1052 @@
+<!doctype html>
+<html lang="pt-BR"><head><script src="/_sdk/telemetry_sdk.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apostila: Big Data e Inteligência de Dados</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=Fira+Code:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    :root { --bg: #ffffff; --bg2: #f8fafc; --text: #1e293b; --text2: #475569; --border: #e2e8f0; --card: #ffffff; --accent: #3b82f6; }
+    .dark { --bg: #0f172a; --bg2: #1e293b; --text: #f1f5f9; --text2: #94a3b8; --border: #334155; --card: #1e293b; --accent: #60a5fa; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); transition: background 0.3s, color 0.3s; }
+    code, pre { font-family: 'Fira Code', monospace; }
+    .tab-active { border-bottom: 3px solid var(--accent); color: var(--accent); font-weight: 700; }
+    .section { display: none; }
+    .section.active { display: block; }
+    .flip-card { perspective: 1000px; cursor: pointer; }
+    .flip-inner { position: relative; width: 100%; height: 100%; transition: transform 0.6s; transform-style: preserve-3d; }
+    .flip-card.is-flipped .flip-inner { transform: rotateY(180deg); }
+    .flip-front, .flip-back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; border-radius: 12px; display: flex; align-items: center; justify-content: center; padding: 1.5rem; text-align: center; }
+    .flip-back { transform: rotateY(180deg); }
+    .quiz-option { transition: all 0.2s; }
+    .quiz-option:hover { transform: translateX(4px); }
+    .quiz-correct { background: #dcfce7 !important; border-color: #16a34a !important; }
+    .quiz-wrong { background: #fee2e2 !important; border-color: #dc2626 !important; }
+    .code-block { background: #1e293b; color: #e2e8f0; border-radius: 8px; padding: 1rem; overflow-x: auto; font-size: 0.85rem; line-height: 1.6; }
+    .keyword { color: #c084fc; }
+    .string { color: #86efac; }
+    .comment { color: #64748b; }
+    .func { color: #60a5fa; }
+    .info-box { border-left: 4px solid var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--bg2)); padding: 1rem 1.25rem; border-radius: 0 8px 8px 0; margin-bottom: 1rem; }
+    .warn-box { border-left: 4px solid #f59e0b; background: color-mix(in srgb, #f59e0b 10%, var(--bg2)); padding: 1rem 1.25rem; border-radius: 0 8px 8px 0; margin-bottom: 1rem; }
+    .example-box { border-left: 4px solid #16a34a; background: color-mix(in srgb, #16a34a 10%, var(--bg2)); padding: 1rem 1.25rem; border-radius: 0 8px 8px 0; margin-bottom: 1rem; }
+    .mind-map-node { background: linear-gradient(135deg, #3b82f6, #6366f1); color: white; border-radius: 50px; padding: 0.5rem 1.25rem; font-weight: 600; display: inline-block; }
+    .mind-map-child { background: var(--bg2); border: 2px solid #93c5fd; border-radius: 50px; padding: 0.4rem 1rem; font-size: 0.9rem; }
+    .comparison-table th { background: #1e293b; color: white; }
+    .comparison-table td, .comparison-table th { padding: 0.75rem 1rem; border: 1px solid var(--border); }
+    .comparison-table tr:nth-child(even) { background: var(--bg2); }
+    .progress-bar { height: 4px; background: var(--accent); transition: width 0.3s; }
+    .search-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 100; }
+    .search-overlay.active { display: flex; }
+    .app-card { background: var(--card); border: 1px solid var(--border); }
+  </style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="/_sdk/resizing_sdk.js" type="text/javascript"></script>
+ </head>
+ <body data-template-id="__page-root" class="min-h-screen" style="background: rgb(255, 255, 255);"><!-- Progress Bar -->
+  <div class="fixed top-0 left-0 w-full z-50 bg-gray-200 dark:bg-gray-700" style="height:4px">
+   <div class="progress-bar" id="progress-bar" style="width:0%"></div>
+  </div><!-- Search Overlay -->
+  <div class="search-overlay" id="search-overlay">
+   <div class="w-full max-w-2xl mx-auto mt-20 px-4">
+    <div class="bg-white dark:bg-slate-800 rounded-xl p-4 shadow-2xl">
+     <div class="flex items-center gap-3 mb-4"><i data-lucide="search" style="width:20px;height:20px"></i> <input type="text" id="search-input" class="w-full bg-transparent outline-none text-lg" placeholder="Buscar conteúdo..."> <button onclick="closeSearch()" class="p-1"><i data-lucide="x" style="width:20px;height:20px"></i></button>
+     </div>
+     <div id="search-results" class="max-h-64 overflow-y-auto space-y-2"></div>
+    </div>
+   </div>
+  </div><!-- Header -->
+  <header class="relative overflow-hidden"><img data-template-id="hero-img" class="canva-image w-full h-64 object-cover opacity-80" loading="lazy" src="https://images.pexels.com/photos/373543/pexels-photo-373543.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1280" alt="Dynamic urban scene showcasing interconnected light trails representing digital communication networks">
+   <div class="absolute inset-0 bg-gradient-to-r from-slate-900/90 to-slate-900/50 flex items-center">
+    <div class="max-w-5xl mx-auto px-6 w-full">
+     <h1 data-template-id="h1-title" class="canva-text text-white drop-shadow-lg" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 32px;">Apostila: Big Data e Inteligência de Dados</h1>
+     <p data-template-id="h1-subtitle" class="canva-text text-blue-200 mt-2" style="color: rgb(191, 219, 254); font-weight: 400; font-style: normal; font-size: 16px;">Guia completo sobre arquitetura de dados, análise e inteligência artificial aplicada aos negócios</p>
+     <div class="flex gap-3 mt-4"><button onclick="openSearch()" class="flex items-center gap-2 bg-white/20 hover:bg-white/30 text-white px-4 py-2 rounded-lg text-sm backdrop-blur-sm transition"> <i data-lucide="search" style="width:16px;height:16px"></i> Pesquisar </button> <button onclick="toggleDark()" class="flex items-center gap-2 bg-white/20 hover:bg-white/30 text-white px-4 py-2 rounded-lg text-sm backdrop-blur-sm transition" id="dark-btn"> <i data-lucide="moon" style="width:16px;height:16px"></i> Modo Escuro </button>
+     </div>
+    </div>
+   </div>
+  </header>
+  <main class="max-w-5xl mx-auto px-4 py-6"><!-- Navigation Tabs -->
+   <nav class="flex flex-wrap gap-1 border-b mb-8 overflow-x-auto" style="border-color:var(--border)" role="tablist" id="nav-tabs"><button class="tab-btn tab-active px-3 py-2 text-sm whitespace-nowrap" data-tab="intro">📖 Introdução</button> <button class="tab-btn px-3 py-2 text-sm whitespace-nowrap" data-tab="lifecycle">🔄 Ciclo de Vida</button> <button class="tab-btn px-3 py-2 text-sm whitespace-nowrap" data-tab="companies">🏢 Empresas</button> <button class="tab-btn px-3 py-2 text-sm whitespace-nowrap" data-tab="economy">💰 Economia</button> <button class="tab-btn px-3 py-2 text-sm whitespace-nowrap" data-tab="evolution">📜 Evolução</button> <button class="tab-btn px-3 py-2 text-sm whitespace-nowrap" data-tab="dikw">🧠 DIKW</button> <button class="tab-btn px-3 py-2 text-sm whitespace-nowrap" data-tab="bigdata">💾 Big Data</button> <button class="tab-btn px-3 py-2 text-sm whitespace-nowrap" data-tab="pipeline">🔄 Pipeline</button> <button class="tab-btn px-3 py-2 text-sm whitespace-nowrap" data-tab="warehouse">🏗️ DW vs DL</button> <button class="tab-btn px-3 py-2 text-sm whitespace-nowrap" data-tab="stats">📐 Estatística</button> <button class="tab-btn px-3 py-2 text-sm whitespace-nowrap" data-tab="analytics">📈 Análise</button> <button class="tab-btn px-3 py-2 text-sm whitespace-nowrap" data-tab="tools">🛠️ Ferramentas</button> <button class="tab-btn px-3 py-2 text-sm whitespace-nowrap" data-tab="ml">🤖 ML</button> <button class="tab-btn px-3 py-2 text-sm whitespace-nowrap" data-tab="governance">🔒 Governança</button> <button class="tab-btn px-3 py-2 text-sm whitespace-nowrap" data-tab="code">💻 Código</button> <button class="tab-btn px-3 py-2 text-sm whitespace-nowrap" data-tab="mindmap">🧠 Mapa Mental</button> <button class="tab-btn px-3 py-2 text-sm whitespace-nowrap" data-tab="flashcards">📚 Flashcards</button> <button class="tab-btn px-3 py-2 text-sm whitespace-nowrap" data-tab="quiz">🎓 Questões</button> <button class="tab-btn px-3 py-2 text-sm whitespace-nowrap" data-tab="projects">🚀 Projetos</button>
+   </nav><!-- Module Completion Status -->
+   <div class="mb-6 p-4 rounded-xl app-card" id="completion-panel">
+    <div class="flex items-center justify-between mb-2">
+     <h3 class="font-bold text-sm" style="color:var(--text)">📌 Progresso dos Módulos</h3><span id="completion-count" class="text-xs font-semibold px-2 py-1 rounded-full" style="background:var(--accent);color:white">0/19</span>
+    </div>
+    <div class="flex flex-wrap gap-2" id="completion-dots"></div>
+   </div><!-- INTRODUÇÃO -->
+   <section class="section active" id="sec-intro">
+    <div class="flex items-center justify-between mb-4">
+     <h2 data-template-id="intro-title" class="canva-text font-bold" style="font-weight: 700; font-style: normal; font-size: 24px;">Introdução ao Big Data</h2><button onclick="markComplete('intro')" class="complete-btn text-xs px-3 py-1 rounded-full border" style="border-color:var(--accent);color:var(--accent)">✓ Concluir</button>
+    </div>
+    <div class="info-box">
+     <p data-template-id="intro-def" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 16px;">Big Data refere-se a conjuntos de dados tão volumosos, diversos e complexos que tecnologias tradicionais de banco de dados são insuficientes para capturá-los, armazená-los, processá-los e analisá-los de forma eficiente.</p>
+    </div>
+    <p data-template-id="intro-p1" class="canva-text mb-4 leading-relaxed" style="color: var(--text2); font-weight: 400; font-style: normal; font-size: 16px;">O volume de dados gerados mundialmente cresce exponencialmente. A cada dia, bilhões de pessoas geram dados através de dispositivos móveis, redes sociais, sensores IoT, transações financeiras e muito mais.</p>
+    <p data-template-id="intro-p2" class="canva-text mb-4 leading-relaxed" style="color: var(--text2); font-weight: 400; font-style: normal; font-size: 16px;">A inteligência de dados combina técnicas de coleta, armazenamento, processamento e análise para transformar dados brutos em conhecimento acionável.</p>
+    <p data-template-id="intro-p3" class="canva-text mb-4 leading-relaxed" style="color: var(--text2); font-weight: 400; font-style: normal; font-size: 16px;">Nesta apostila, você aprenderá desde os conceitos fundamentais até arquiteturas avançadas de dados, ferramentas profissionais e técnicas de aprendizado de máquina.</p>
+    <h3 data-template-id="intro-types-title" class="canva-text font-bold mb-3 mt-6" style="font-weight: 700; font-style: normal; font-size: 19px;">Três Pilares da Inteligência de Dados</h3>
+    <div class="grid md:grid-cols-3 gap-4">
+     <div class="app-card rounded-xl p-5">
+      <div class="text-3xl mb-2">
+       📊
+      </div>
+      <h3 data-template-id="intro-card1-title" class="canva-text font-bold mb-1" style="font-weight: 700; font-style: normal; font-size: 19px;">Análise de Dados</h3>
+      <p data-template-id="intro-card1-desc" class="canva-text text-sm" style="color: var(--text2); font-weight: 400; font-style: normal; font-size: 16px;">Examinar dados para encontrar padrões, tendências e insights que explicam o passado e presente dos negócios.</p>
+     </div>
+     <div class="app-card rounded-xl p-5">
+      <div class="text-3xl mb-2">
+       🤖
+      </div>
+      <h3 data-template-id="intro-card2-title" class="canva-text font-bold mb-1" style="font-weight: 700; font-style: normal; font-size: 19px;">Machine Learning</h3>
+      <p data-template-id="intro-card2-desc" class="canva-text text-sm" style="color: var(--text2); font-weight: 400; font-style: normal; font-size: 16px;">Usar algoritmos para que máquinas aprendam padrões nos dados e façam previsões automáticas sobre o futuro.</p>
+     </div>
+     <div class="app-card rounded-xl p-5">
+      <div class="text-3xl mb-2">
+       💡
+      </div>
+      <h3 data-template-id="intro-card3-title" class="canva-text font-bold mb-1" style="font-weight: 700; font-style: normal; font-size: 19px;">Inteligência de Negócio</h3>
+      <p data-template-id="intro-card3-desc" class="canva-text text-sm" style="color: var(--text2); font-weight: 400; font-style: normal; font-size: 16px;">Transformar insights em ações estratégicas que criam valor e vantagem competitiva para a organização.</p>
+     </div>
+    </div>
+    <h3 data-template-id="intro-hist-title" class="canva-text font-bold mb-3 mt-8" style="font-weight: 700; font-style: normal; font-size: 19px;">Histórico e Evolução</h3>
+    <p data-template-id="intro-hist-p" class="canva-text mb-4 leading-relaxed" style="color: var(--text2); font-weight: 400; font-style: normal; font-size: 16px;">A ideia de analisar grandes volumes de dados não é nova. Com o surgimento da computação em nuvem e ferramentas como Hadoop e Spark, tornou-se possível gerenciar petabytes de dados.</p>
+    <div class="warn-box">
+     <p data-template-id="intro-important" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 16px;">⚠️ A transformação digital depende fundamentalmente da capacidade de extrair valor dos dados. Empresas que dominam análise de dados têm vantagem competitiva clara no mercado.</p>
+    </div>
+    <h3 data-template-id="intro-everywhere-title" class="canva-text font-bold mb-3 mt-6" style="font-weight: 700; font-style: normal; font-size: 19px;">Dados em Diferentes Contextos</h3>
+    <div class="overflow-x-auto mb-4">
+     <table class="comparison-table w-full text-sm rounded-lg overflow-hidden">
+      <thead>
+       <tr>
+        <th>Situação</th>
+        <th>Dados Gerados</th>
+       </tr>
+      </thead>
+      <tbody>
+       <tr>
+        <td>Compra com cartão</td>
+        <td>Valor, data, horário, localização</td>
+       </tr>
+       <tr>
+        <td>Netflix</td>
+        <td>Filmes assistidos, horário, tempo</td>
+       </tr>
+       <tr>
+        <td>Spotify</td>
+        <td>Músicas, artistas, tempo de escuta</td>
+       </tr>
+       <tr>
+        <td>Google Maps</td>
+        <td>Localização, velocidade, rota</td>
+       </tr>
+       <tr>
+        <td>Instagram</td>
+        <td>Curtidas, comentários, tempo de uso</td>
+       </tr>
+      </tbody>
+     </table>
+    </div>
+   </section><!-- CICLO DE VIDA -->
+   <section class="section" id="sec-lifecycle">
+    <div class="flex items-center justify-between mb-4">
+     <h2 data-template-id="lc-title" class="canva-text font-bold" style="font-weight: 700; font-style: normal; font-size: 24px;">Ciclo de Vida dos Dados</h2><button onclick="markComplete('lifecycle')" class="complete-btn text-xs px-3 py-1 rounded-full border" style="border-color:var(--accent);color:var(--accent)">✓ Concluir</button>
+    </div>
+    <p data-template-id="lc-intro" class="canva-text mb-4 leading-relaxed" style="color: var(--text2); font-weight: 400; font-style: normal; font-size: 16px;">Os dados seguem um ciclo bem definido desde sua criação até sua utilização em decisões estratégicas. Cada etapa requer técnicas e ferramentas específicas.</p>
+    <div class="flex flex-col md:flex-row items-center gap-2 mb-6">
+     <div class="bg-blue-600 text-white rounded-lg px-4 py-3 text-center font-semibold text-sm">
+      📱 Geração
+     </div>
+     <div class="hidden md:block text-2xl" style="color:var(--text2)">
+      →
+     </div>
+     <div class="bg-indigo-600 text-white rounded-lg px-4 py-3 text-center font-semibold text-sm">
+      💾 Coleta
+     </div>
+     <div class="hidden md:block text-2xl" style="color:var(--text2)">
+      →
+     </div>
+     <div class="bg-purple-600 text-white rounded-lg px-4 py-3 text-center font-semibold text-sm">
+      🧹 Limpeza
+     </div>
+     <div class="hidden md:block text-2xl" style="color:var(--text2)">
+      →
+     </div>
+     <div class="bg-green-600 text-white rounded-lg px-4 py-3 text-center font-semibold text-sm">
+      🗄️ Armazenamento
+     </div>
+     <div class="hidden md:block text-2xl" style="color:var(--text2)">
+      →
+     </div>
+     <div class="bg-orange-600 text-white rounded-lg px-4 py-3 text-center font-semibold text-sm">
+      📊 Análise
+     </div>
+     <div class="hidden md:block text-2xl" style="color:var(--text2)">
+      →
+     </div>
+     <div class="bg-red-600 text-white rounded-lg px-4 py-3 text-center font-semibold text-sm">
+      🎯 Decisão
+     </div>
+    </div>
+    <div class="space-y-4">
+     <div class="info-box">
+      <p data-template-id="lc-step1" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 16px;">📱 Geração: Dados são criados por usuários, dispositivos e sistemas. Exemplos: cliques em um site, transações bancárias, leituras de sensores.</p>
+     </div>
+     <div class="info-box">
+      <p data-template-id="lc-step2" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 16px;">💾 Coleta: Dados são capturados e movidos para sistemas centralizados. Pode ser em tempo real (streaming) ou em lotes (batch).</p>
+     </div>
+     <div class="info-box">
+      <p data-template-id="lc-step3" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 16px;">🧹 Limpeza: Remove-se dados duplicados, valores faltantes e inconsistências. Dados são formatados em um padrão consistente.</p>
+     </div>
+     <div class="info-box">
+      <p data-template-id="lc-step4" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 16px;">🗄️ Armazenamento: Dados processados são armazenados em Data Warehouses, Data Lakes ou bancos de dados especializados.</p>
+     </div>
+     <div class="info-box">
+      <p data-template-id="lc-step5" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 16px;">📊 Análise: Analistas exploram os dados usando SQL, Python, R e ferramentas BI para encontrar padrões.</p>
+     </div>
+     <div class="info-box">
+      <p data-template-id="lc-step6" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 16px;">🎯 Decisão: Insights são apresentados como dashboards e recomendações que guiam decisões estratégicas.</p>
+     </div>
+    </div>
+    <div class="warn-box mt-4">
+     <p data-template-id="lc-warn" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 16px;">⚠️ Uma falha em qualquer etapa do ciclo compromete toda a análise. Por isso, qualidade de dados é crítica.</p>
+    </div>
+   </section><!-- EMPRESAS -->
+   <section class="section" id="sec-companies">
+    <div class="flex items-center justify-between mb-4">
+     <h2 data-template-id="comp-title" class="canva-text font-bold" style="font-weight: 700; font-style: normal; font-size: 24px;">Como Empresas Usam Big Data</h2><button onclick="markComplete('companies')" class="complete-btn text-xs px-3 py-1 rounded-full border" style="border-color:var(--accent);color:var(--accent)">✓ Concluir</button>
+    </div>
+    <p data-template-id="comp-intro" class="canva-text mb-6 leading-relaxed" style="color: var(--text2); font-weight: 400; font-style: normal; font-size: 16px;">Grandes empresas de tecnologia e varejo revolucionaram seus negócios através da análise de dados.</p>
+    <h3 data-template-id="comp-netflix-title" class="canva-text font-bold mb-3" style="font-weight: 700; font-style: normal; font-size: 19px;">Netflix - Recomendações Personalizadas</h3>
+    <p data-template-id="comp-netflix-p" class="canva-text mb-4 leading-relaxed" style="color: var(--text2); font-weight: 400; font-style: normal; font-size: 16px;">Netflix coleta dados sobre cada filme que você assiste, quanto tempo fica em cada programa, e usa ML para recomendar conteúdo.</p>
+    <div class="example-box">
+     <p data-template-id="comp-netflix-ex" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 16px;">✅ Prever com 80%+ de acurácia qual série você deseja assistir
+✅ Personalizar a experiência para 250M+ de usuários
+✅ Reduzir churn através de recomendações relevantes</p>
+    </div>
+    <h3 data-template-id="comp-bank-title" class="canva-text font-bold mb-3 mt-6" style="font-weight: 700; font-style: normal; font-size: 19px;">Bancos - Detecção de Fraude em Tempo Real</h3>
+    <p data-template-id="comp-bank-p" class="canva-text mb-4 leading-relaxed" style="color: var(--text2); font-weight: 400; font-style: normal; font-size: 16px;">Instituições financeiras processam milhões de transações diariamente. Modelos de ML analisam cada transação em milissegundos.</p>
+    <div class="info-box">
+     <p data-template-id="comp-bank-fraud" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 16px;">ℹ️ Um modelo de fraude detecta quando alguém com padrão de gasto em SP faz compra em NY 10 minutos depois, bloqueando a transação suspeita.</p>
+    </div>
+    <h3 data-template-id="comp-hospital-title" class="canva-text font-bold mb-3 mt-6" style="font-weight: 700; font-style: normal; font-size: 19px;">Hospitais - Diagnósticos Assistidos por IA</h3>
+    <p data-template-id="comp-hospital-p" class="canva-text mb-4 leading-relaxed" style="color: var(--text2); font-weight: 400; font-style: normal; font-size: 16px;">Instituições médicas usam análise de dados para diagnosticar doenças, prever readmissões e otimizar recursos.</p>
+    <h3 data-template-id="comp-market-title" class="canva-text font-bold mb-3 mt-6" style="font-weight: 700; font-style: normal; font-size: 19px;">Varejo - Previsão de Demanda</h3>
+    <p data-template-id="comp-market-p" class="canva-text mb-4 leading-relaxed" style="color: var(--text2); font-weight: 400; font-style: normal; font-size: 16px;">Supermercados usam dados históricos de vendas, sazonalidade e clima para prever demanda futura e otimizar estoque.</p>
+    <div class="warn-box">
+     <p data-template-id="comp-oil" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 16px;">🔴 Case Petrobras: A empresa usa sensores IoT em plataformas, gerando 50TB/dia. Analytics previnem paradas e economizam milhões.</p>
+    </div>
+   </section><!-- ECONOMIA -->
+   <section class="section" id="sec-economy">
+    <div class="flex items-center justify-between mb-4">
+     <h2 data-template-id="econ-title" class="canva-text font-bold" style="font-weight: 700; font-style: normal; font-size: 24px;">A Economia dos Dados</h2><button onclick="markComplete('economy')" class="complete-btn text-xs px-3 py-1 rounded-full border" style="border-color:var(--accent);color:var(--accent)">✓ Concluir</button>
+    </div>
+    <p data-template-id="econ-p1" class="canva-text mb-4 leading-relaxed" style="color: var(--text2); font-weight: 400; font-style: normal; font-size: 16px;">No século XXI, dados são o "novo petróleo" - um ativo valioso que cria receita e vantagem competitiva.</p>
+    <p data-template-id="econ-p2" class="canva-text mb-6 leading-relaxed" style="color: var(--text2); font-weight: 400; font-style: normal; font-size: 16px;">O valor econômico vem da capacidade de transformar dados em insights acionáveis. Ferramentas adequadas podem gerar bilhões em receita.</p>
+    <div class="overflow-x-auto mb-6">
+     <table class="comparison-table w-full text-sm rounded-lg overflow-hidden">
+      <thead>
+       <tr>
+        <th>Empresa</th>
+        <th>Principal Ativo de Dados</th>
+       </tr>
+      </thead>
+      <tbody>
+       <tr>
+        <td>Netflix</td>
+        <td>Preferências dos assinantes</td>
+       </tr>
+       <tr>
+        <td>Spotify</td>
+        <td>Hábitos musicais</td>
+       </tr>
+       <tr>
+        <td>Google</td>
+        <td>Pesquisas dos usuários</td>
+       </tr>
+       <tr>
+        <td>Banco Digital</td>
+        <td>Transações financeiras</td>
+       </tr>
+       <tr>
+        <td>Hospital</td>
+        <td>Prontuários eletrônicos</td>
+       </tr>
+      </tbody>
+     </table>
+    </div>
+    <div class="example-box">
+     <p data-template-id="econ-cafe" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 16px;">💡 Uma rede de cafés descobriu que segundas-feiras chove 40% mais, aumentando consumo de bebidas quentes. Resultado: aumentam estoque e reduzem desperdício.</p>
+    </div>
+    <div class="info-box mt-4">
+     <p data-template-id="econ-conclusion" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 16px;">ℹ️ Empresas data-driven crescem em média 5% ao ano mais rápido que concorrentes.</p>
+    </div>
+   </section><!-- EVOLUÇÃO -->
+   <section class="section" id="sec-evolution">
+    <div class="flex items-center justify-between mb-4">
+     <h2 data-template-id="evo-title" class="canva-text font-bold" style="font-weight: 700; font-style: normal; font-size: 24px;">Evolução Histórica dos Dados</h2><button onclick="markComplete('evolution')" class="complete-btn text-xs px-3 py-1 rounded-full border" style="border-color:var(--accent);color:var(--accent)">✓ Concluir</button>
+    </div>
+    <p data-template-id="evo-intro" class="canva-text mb-6 leading-relaxed" style="color: var(--text2); font-weight: 400; font-style: normal; font-size: 16px;">A forma como armazenamos e processamos dados evoluiu dramaticamente nas últimas décadas.</p>
+    <div class="space-y-3 mb-6">
+     <div class="flex items-center gap-3 p-3 app-card rounded-lg">
+      <span class="text-2xl">🏺</span>
+      <p data-template-id="evo-t1" class="canva-text text-sm" style="font-weight: 400; font-style: normal; font-size: 16px;">Era do Papel (até 1980s): Dados armazenados em arquivos físicos. Análise lenta e manual.</p>
+     </div>
+     <div class="flex items-center gap-3 p-3 app-card rounded-lg">
+      <span class="text-2xl">📚</span>
+      <p data-template-id="evo-t2" class="canva-text text-sm" style="font-weight: 400; font-style: normal; font-size: 16px;">Mainframes (1980s-1990s): Primeiros bancos de dados relacionais. Muito caro e inacessível.</p>
+     </div>
+     <div class="flex items-center gap-3 p-3 app-card rounded-lg">
+      <span class="text-2xl">🗂</span>
+      <p data-template-id="evo-t3" class="canva-text text-sm" style="font-weight: 400; font-style: normal; font-size: 16px;">PCs e SQL (1990s-2000s): MySQL e SQL Server popularizam bancos de dados.</p>
+     </div>
+     <div class="flex items-center gap-3 p-3 app-card rounded-lg">
+      <span class="text-2xl">💻</span>
+      <p data-template-id="evo-t4" class="canva-text text-sm" style="font-weight: 400; font-style: normal; font-size: 16px;">Hadoop e MapReduce (2000s): Processamento distribuído de petabytes de dados.</p>
+     </div>
+     <div class="flex items-center gap-3 p-3 app-card rounded-lg">
+      <span class="text-2xl">🌐</span>
+      <p data-template-id="evo-t5" class="canva-text text-sm" style="font-weight: 400; font-style: normal; font-size: 16px;">Big Data na Nuvem (2010s): AWS, Azure, GCP. Spark substitui Hadoop.</p>
+     </div>
+     <div class="flex items-center gap-3 p-3 app-card rounded-lg">
+      <span class="text-2xl">📱</span>
+      <p data-template-id="evo-t6" class="canva-text text-sm" style="font-weight: 400; font-style: normal; font-size: 16px;">Dados em Tempo Real (2010s-2020s): IoT e Kafka para streams em tempo real.</p>
+     </div>
+     <div class="flex items-center gap-3 p-3 app-card rounded-lg">
+      <span class="text-2xl">☁️</span>
+      <p data-template-id="evo-t7" class="canva-text text-sm" style="font-weight: 400; font-style: normal; font-size: 16px;">IA e Machine Learning (2020s+): Deep Learning, LLMs, AutoML. Dados alimentam modelos sofisticados.</p>
+     </div>
+    </div>
+    <div class="warn-box">
+     <p data-template-id="evo-warn" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 16px;">📈 Em 2024, o mundo gera ~120 zettabytes de dados anualmente. 1 zettabyte = 1 trilhão de gigabytes.</p>
+    </div>
+   </section><!-- DIKW -->
+   <section class="section" id="sec-dikw">
+    <div class="flex items-center justify-between mb-4">
+     <h2 data-template-id="dikw-title" class="canva-text font-bold" style="font-weight: 700; font-style: normal; font-size: 24px;">O Modelo DIKW (Dados → Inteligência)</h2><button onclick="markComplete('dikw')" class="complete-btn text-xs px-3 py-1 rounded-full border" style="border-color:var(--accent);color:var(--accent)">✓ Concluir</button>
+    </div>
+    <p data-template-id="dikw-intro" class="canva-text mb-6 leading-relaxed" style="color: var(--text2); font-weight: 400; font-style: normal; font-size: 16px;">DIKW descreve a transformação de dados brutos em inteligência acionável. Compreender este modelo é fundamental.</p>
+    <div class="flex flex-col items-center gap-2 mb-6 p-6 app-card rounded-xl">
+     <div class="bg-red-500 text-white rounded-lg px-6 py-2 font-bold">
+      🧠 Inteligência
+     </div>
+     <div class="text-xl" style="color:var(--text2)">
+      ▲
+     </div>
+     <div class="bg-orange-500 text-white rounded-lg px-6 py-2 font-bold">
+      📚 Conhecimento
+     </div>
+     <div class="text-xl" style="color:var(--text2)">
+      ▲
+     </div>
+     <div class="bg-blue-500 text-white rounded-lg px-6 py-2 font-bold">
+      📊 Informação
+     </div>
+     <div class="text-xl" style="color:var(--text2)">
+      ▲
+     </div>
+     <div class="bg-gray-500 text-white rounded-lg px-6 py-2 font-bold">
+      📝 Dados
+     </div>
+    </div>
+    <div class="space-y-4">
+     <div class="info-box">
+      <p data-template-id="dikw-data" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 16px;">📝 Dados: Fatos e números brutos sem contexto. Exemplo: "37°C", "2026-06-25".</p>
+     </div>
+     <div class="info-box">
+      <p data-template-id="dikw-info" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 16px;">📊 Informação: Dados organizados com contexto. Exemplo: "Paciente tem 37°C de febre".</p>
+     </div>
+     <div class="info-box">
+      <p data-template-id="dikw-knowledge" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 16px;">📚 Conhecimento: Compreensão das relações. Exemplo: "Febre de 37°C indica inflamação".</p>
+     </div>
+     <div class="info-box">
+      <p data-template-id="dikw-wisdom" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 16px;">🧠 Inteligência: Capacidade de aplicar conhecimento para decisões. Exemplo: Médico prescreve tratamento adequado.</p>
+     </div>
+    </div>
+    <div class="warn-box mt-4">
+     <p data-template-id="dikw-warn" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 16px;">⚠️ Muitos iniciantes coletam dados mas ficam presos no nível dados/informação. O verdadeiro valor está em extrair conhecimento e agir.</p>
+    </div>
+   </section><!-- BIG DATA -->
+   <section class="section" id="sec-bigdata">
+    <div class="flex items-center justify-between mb-4">
+     <h2 data-template-id="bd-title" class="canva-text font-bold" style="font-weight: 700; font-style: normal; font-size: 24px;">Os 5 V's do Big Data</h2><button onclick="markComplete('bigdata')" class="complete-btn text-xs px-3 py-1 rounded-full border" style="border-color:var(--accent);color:var(--accent)">✓ Concluir</button>
+    </div><img data-template-id="bd-img" class="canva-image w-full h-48 object-cover rounded-xl mb-6" loading="lazy" src="https://images.pexels.com/photos/5203849/pexels-photo-5203849.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1280" alt="Row of similar lockers with various optic fiber cables in modern data server room">
+    <p data-template-id="bd-p1" class="canva-text mb-4 leading-relaxed" style="color: var(--text2); font-weight: 400; font-style: normal; font-size: 16px;">Big Data é caracterizado por cinco dimensões que o diferenciam de dados tradicionais.</p>
+    <h3 data-template-id="bd-5v-title" class="canva-text font-bold mb-4" style="font-weight: 700; font-style: normal; font-size: 19px;">Os 5 V's Explicados</h3>
+    <div class="grid grid-cols-2 md:grid-cols-5 gap-3 mb-6">
+     <div class="text-center p-4 rounded-xl app-card">
+      <div class="text-2xl font-bold text-blue-600">
+       V1
+      </div>
+      <p data-template-id="bd-v1" class="canva-text font-semibold mt-1" style="font-weight: 700; font-style: normal; font-size: 16px;">Volume</p>
+     </div>
+     <div class="text-center p-4 rounded-xl app-card">
+      <div class="text-2xl font-bold text-purple-600">
+       V2
+      </div>
+      <p data-template-id="bd-v2" class="canva-text font-semibold mt-1" style="font-weight: 700; font-style: normal; font-size: 16px;">Velocidade</p>
+     </div>
+     <div class="text-center p-4 rounded-xl app-card">
+      <div class="text-2xl font-bold text-green-600">
+       V3
+      </div>
+      <p data-template-id="bd-v3" class="canva-text font-semibold mt-1" style="font-weight: 700; font-style: normal; font-size: 16px;">Variedade</p>
+     </div>
+     <div class="text-center p-4 rounded-xl app-card">
+      <div class="text-2xl font-bold text-orange-600">
+       V4
+      </div>
+      <p data-template-id="bd-v4" class="canva-text font-semibold mt-1" style="font-weight: 700; font-style: normal; font-size: 16px;">Veracidade</p>
+     </div>
+     <div class="text-center p-4 rounded-xl app-card">
+      <div class="text-2xl font-bold text-red-600">
+       V5
+      </div>
+      <p data-template-id="bd-v5" class="canva-text font-semibold mt-1" style="font-weight: 700; font-style: normal; font-size: 16px;">Valor</p>
+     </div>
+    </div>
+    <div class="info-box">
+     <p data-template-id="bd-example" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 16px;">ℹ️ Netflix: Volume (250M+ usuários), Velocidade (tempo real), Variedade (vídeos, texto, comportamento), Veracidade (dados ruidosos), Valor (bilhões em economia).</p>
+    </div>
+    <div class="info-box mt-4">
+     <p data-template-id="bd-batch-stream" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 16px;">🔄 Batch: processado em lotes (ex: diariamente). ⚡ Streaming: processado em tempo real (ex: detecção de fraude).</p>
+    </div>
+   </section><!-- PIPELINE -->
+   <section class="section" id="sec-pipeline">
+    <div class="flex items-center justify-between mb-4">
+     <h2 data-template-id="pipe-title" class="canva-text font-bold" style="font-weight: 700; font-style: normal; font-size: 24px;">Pipeline de Dados</h2><button onclick="markComplete('pipeline')" class="complete-btn text-xs px-3 py-1 rounded-full border" style="border-color:var(--accent);color:var(--accent)">✓ Concluir</button>
+    </div><img data-template-id="pipe-img" class="canva-image w-full h-48 object-cover rounded-xl mb-6" loading="lazy" src="https://images.pexels.com/photos/1148820/pexels-photo-1148820.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1280" alt="Detailed image of a server rack with glowing lights in a modern data center">
+    <p data-template-id="pipe-intro" class="canva-text mb-6 leading-relaxed" style="color: var(--text2); font-weight: 400; font-style: normal; font-size: 16px;">Um pipeline de dados é uma série de processos que movem dados de fonte para destino, transformando-os ao longo do caminho.</p>
+    <div class="space-y-4">
+     <div class="info-box">
+      <p data-template-id="pipe-step1" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 16px;">📥 Ingestão: Dados extraídos de múltiplas fontes (APIs, bancos, logs). Ferramentas: Kafka, S3.</p>
+     </div>
+     <div class="info-box">
+      <p data-template-id="pipe-step2" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 16px;">🧹 Limpeza: Remove duplicatas, trata nulos. 80% do tempo de análise é nesta etapa.</p>
+     </div>
+     <div class="info-box">
+      <p data-template-id="pipe-step3" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 16px;">⚙️ Transformação: Dados estruturados, enriquecidos e agregados.</p>
+     </div>
+     <div class="info-box">
+      <p data-template-id="pipe-step4" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 16px;">💾 Armazenamento: Data Warehouse (OLAP) ou Data Lake. Otimizado para leitura.</p>
+     </div>
+     <div class="info-box">
+      <p data-template-id="pipe-step5" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 16px;">📊 Análise: SQL, Python, ou BI. Insights gerados e comunicados.</p>
+     </div>
+    </div>
+    <div class="warn-box mt-4">
+     <p data-template-id="pipe-etl-warn" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 16px;">📌 ETL vs ELT: ETL é mais rígido mas seguro. ELT é mais flexível mas requer governança forte.</p>
+    </div>
+   </section><!-- DW vs DL -->
+   <section class="section" id="sec-warehouse">
+    <div class="flex items-center justify-between mb-4">
+     <h2 data-template-id="dw-title" class="canva-text font-bold" style="font-weight: 700; font-style: normal; font-size: 24px;">Data Warehouse vs Data Lake</h2><button onclick="markComplete('warehouse')" class="complete-btn text-xs px-3 py-1 rounded-full border" style="border-color:var(--accent);color:var(--accent)">✓ Concluir</button>
+    </div><img data-template-id="dw-img" class="canva-image w-full h-48 object-cover rounded-xl mb-6" loading="lazy" src="https://images.pexels.com/photos/1089438/pexels-photo-1089438.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1280" alt="Abstract green matrix code background with binary style">
+    <p data-template-id="dw-intro" class="canva-text mb-6 leading-relaxed" style="color: var(--text2); font-weight: 400; font-style: normal; font-size: 16px;">Duas arquiteturas competem para armazenar dados: Data Warehouses (estruturados) e Data Lakes (brutos). Muitas empresas usam ambos.</p>
+    <div class="overflow-x-auto mb-6">
+     <table class="comparison-table w-full text-sm rounded-lg overflow-hidden">
+      <thead>
+       <tr>
+        <th>Critério</th>
+        <th>Data Warehouse</th>
+        <th>Data Lake</th>
+       </tr>
+      </thead>
+      <tbody>
+       <tr>
+        <td>Schema</td>
+        <td>Schema-on-Write</td>
+        <td>Schema-on-Read</td>
+       </tr>
+       <tr>
+        <td>Dados</td>
+        <td>Estruturados e limpos</td>
+        <td>Brutos (todos formatos)</td>
+       </tr>
+       <tr>
+        <td>Custo</td>
+        <td>Mais caro</td>
+        <td>Mais barato</td>
+       </tr>
+       <tr>
+        <td>Usuários</td>
+        <td>Analistas de negócio</td>
+        <td>Cientistas de dados</td>
+       </tr>
+       <tr>
+        <td>Exemplos</td>
+        <td>BigQuery, Redshift</td>
+        <td>S3, ADLS, GCS</td>
+       </tr>
+      </tbody>
+     </table>
+    </div>
+    <div class="info-box">
+     <p data-template-id="dw-lakehouse-info" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 16px;">🚀 Lakehouse = Data Lake + Data Warehouse: Armazena em formato aberto (Parquet), com ACID transactions. Melhor dos dois mundos.</p>
+    </div>
+   </section><!-- ESTATÍSTICA -->
+   <section class="section" id="sec-stats">
+    <div class="flex items-center justify-between mb-4">
+     <h2 data-template-id="stats-title" class="canva-text font-bold" style="font-weight: 700; font-style: normal; font-size: 24px;">Fundamentos de Estatística</h2><button onclick="markComplete('stats')" class="complete-btn text-xs px-3 py-1 rounded-full border" style="border-color:var(--accent);color:var(--accent)">✓ Concluir</button>
+    </div><img data-template-id="stats-img" class="canva-image w-full h-48 object-cover rounded-xl mb-6" loading="lazy" src="https://images.pexels.com/photos/590022/pexels-photo-590022.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1280" alt="A close-up of a hand with a pen analyzing data on colorful bar and line charts on paper">
+    <p data-template-id="stats-intro" class="canva-text mb-6 leading-relaxed" style="color: var(--text2); font-weight: 400; font-style: normal; font-size: 16px;">Estatística é a linguagem da análise de dados. Sem entender conceitos estatísticos, não se interpreta corretamente os resultados.</p>
+    <div class="grid md:grid-cols-2 gap-4 mb-6">
+     <div class="info-box">
+      <p data-template-id="stats-m1" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 16px;">📊 Média: Soma de todos os valores / quantidade. Sensível a outliers.</p>
+     </div>
+     <div class="info-box">
+      <p data-template-id="stats-m2" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 16px;">📊 Mediana: Valor do meio. Melhor que média quando há outliers.</p>
+     </div>
+     <div class="info-box">
+      <p data-template-id="stats-m3" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 16px;">📊 Desvio Padrão: Mede dispersão. Alto = dados espalhados; Baixo = concentrados.</p>
+     </div>
+     <div class="info-box">
+      <p data-template-id="stats-m4" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 16px;">📊 Correlação: Relação entre variáveis. De -1 a +1. Correlação ≠ causação!</p>
+     </div>
+    </div>
+    <div class="warn-box">
+     <p data-template-id="stats-warn" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 16px;">⚠️ Na distribuição normal: 68% em 1σ, 95% em 2σ, 99.7% em 3σ da média.</p>
+    </div>
+   </section><!-- ANÁLISE -->
+   <section class="section" id="sec-analytics">
+    <div class="flex items-center justify-between mb-4">
+     <h2 data-template-id="ana-title" class="canva-text font-bold" style="font-weight: 700; font-style: normal; font-size: 24px;">Tipos de Análise de Dados</h2><button onclick="markComplete('analytics')" class="complete-btn text-xs px-3 py-1 rounded-full border" style="border-color:var(--accent);color:var(--accent)">✓ Concluir</button>
+    </div><img data-template-id="ana-img" class="canva-image w-full h-48 object-cover rounded-xl mb-6" loading="lazy" src="https://images.pexels.com/photos/669615/pexels-photo-669615.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1280" alt="Hands interacting with charts and notes for data analysis on a desk">
+    <p data-template-id="ana-intro" class="canva-text mb-6 leading-relaxed" style="color: var(--text2); font-weight: 400; font-style: normal; font-size: 16px;">Analistas usam diferentes tipos de análise dependendo do objetivo: entender o passado, diagnosticar problemas, prever o futuro ou prescrever ações.</p>
+    <div class="grid md:grid-cols-2 gap-4 mb-6">
+     <div class="app-card rounded-xl p-5 border-l-4 border-blue-500">
+      <h3 data-template-id="ana-card1-title" class="canva-text font-bold mb-2" style="font-weight: 700; font-style: normal; font-size: 19px;">Análise Descritiva</h3>
+      <p data-template-id="ana-card1-desc" class="canva-text text-sm" style="color: var(--text2); font-weight: 400; font-style: normal; font-size: 16px;">O que aconteceu? Gráficos, tabelas e resumos. Ex: relatórios de vendas mensais.</p>
+     </div>
+     <div class="app-card rounded-xl p-5 border-l-4 border-purple-500">
+      <h3 data-template-id="ana-card2-title" class="canva-text font-bold mb-2" style="font-weight: 700; font-style: normal; font-size: 19px;">Análise Diagnóstica</h3>
+      <p data-template-id="ana-card2-desc" class="canva-text text-sm" style="color: var(--text2); font-weight: 400; font-style: normal; font-size: 16px;">Por que aconteceu? Investiga causas. Ex: Por que vendas caíram 20%?</p>
+     </div>
+     <div class="app-card rounded-xl p-5 border-l-4 border-green-500">
+      <h3 data-template-id="ana-card3-title" class="canva-text font-bold mb-2" style="font-weight: 700; font-style: normal; font-size: 19px;">Análise Preditiva</h3>
+      <p data-template-id="ana-card3-desc" class="canva-text text-sm" style="color: var(--text2); font-weight: 400; font-style: normal; font-size: 16px;">O que vai acontecer? Modelos ML. Ex: prever demanda, churn de clientes.</p>
+     </div>
+     <div class="app-card rounded-xl p-5 border-l-4 border-orange-500">
+      <h3 data-template-id="ana-card4-title" class="canva-text font-bold mb-2" style="font-weight: 700; font-style: normal; font-size: 19px;">Análise Prescritiva</h3>
+      <p data-template-id="ana-card4-desc" class="canva-text text-sm" style="color: var(--text2); font-weight: 400; font-style: normal; font-size: 16px;">O que devo fazer? Recomenda ações. Ex: melhores campanhas por cliente.</p>
+     </div>
+    </div>
+    <div class="info-box">
+     <p data-template-id="ana-example" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 16px;">💡 Netflix usa todos os 4 tipos: descritiva (séries mais vistas), diagnóstica (por que cancelam), preditiva (quem vai cancelar), prescritiva (o que recomendar).</p>
+    </div>
+   </section><!-- FERRAMENTAS -->
+   <section class="section" id="sec-tools">
+    <div class="flex items-center justify-between mb-4">
+     <h2 data-template-id="tools-title" class="canva-text font-bold" style="font-weight: 700; font-style: normal; font-size: 24px;">Principais Ferramentas e Tecnologias</h2><button onclick="markComplete('tools')" class="complete-btn text-xs px-3 py-1 rounded-full border" style="border-color:var(--accent);color:var(--accent)">✓ Concluir</button>
+    </div><img data-template-id="tools-img" class="canva-image w-full h-48 object-cover rounded-xl mb-6" loading="lazy" src="https://images.pexels.com/photos/546819/pexels-photo-546819.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1280" alt="Close-up of a computer screen displaying programming code in a dark environment">
+    <p data-template-id="tools-intro" class="canva-text mb-6 leading-relaxed" style="color: var(--text2); font-weight: 400; font-style: normal; font-size: 16px;">O ecossistema de ferramentas para dados é vasto. Escolher as certas depende de requisitos, escalabilidade e custo.</p>
+    <div class="grid md:grid-cols-2 gap-4">
+     <div class="app-card rounded-xl p-5">
+      <h3 data-template-id="tool1-name" class="canva-text font-bold mb-1" style="font-weight: 700; font-style: normal; font-size: 19px;">SQL &amp; Bancos Relacionais</h3>
+      <p data-template-id="tool1-desc" class="canva-text text-sm" style="color: var(--text2); font-weight: 400; font-style: normal; font-size: 16px;">PostgreSQL, MySQL, Oracle. Fundamentais para consultar dados estruturados.</p>
+     </div>
+     <div class="app-card rounded-xl p-5">
+      <h3 data-template-id="tool2-name" class="canva-text font-bold mb-1" style="font-weight: 700; font-style: normal; font-size: 19px;">Python &amp; R</h3>
+      <p data-template-id="tool2-desc" class="canva-text text-sm" style="color: var(--text2); font-weight: 400; font-style: normal; font-size: 16px;">Linguagens preferidas para análise e ML. Python com pandas, numpy, scikit-learn.</p>
+     </div>
+     <div class="app-card rounded-xl p-5">
+      <h3 data-template-id="tool3-name" class="canva-text font-bold mb-1" style="font-weight: 700; font-style: normal; font-size: 19px;">Apache Spark</h3>
+      <p data-template-id="tool3-desc" class="canva-text text-sm" style="color: var(--text2); font-weight: 400; font-style: normal; font-size: 16px;">Framework distribuído. 100x mais rápido que Hadoop. PySpark permite usar Python.</p>
+     </div>
+     <div class="app-card rounded-xl p-5">
+      <h3 data-template-id="tool4-name" class="canva-text font-bold mb-1" style="font-weight: 700; font-style: normal; font-size: 19px;">Kafka</h3>
+      <p data-template-id="tool4-desc" class="canva-text text-sm" style="color: var(--text2); font-weight: 400; font-style: normal; font-size: 16px;">Streaming em tempo real. Bilhões de eventos por segundo.</p>
+     </div>
+     <div class="app-card rounded-xl p-5">
+      <h3 data-template-id="tool5-name" class="canva-text font-bold mb-1" style="font-weight: 700; font-style: normal; font-size: 19px;">Cloud (AWS, Azure, GCP)</h3>
+      <p data-template-id="tool5-desc" class="canva-text text-sm" style="color: var(--text2); font-weight: 400; font-style: normal; font-size: 16px;">Serviços de dados: S3, BigQuery, GCS. Arquitetura moderna e escalável.</p>
+     </div>
+     <div class="app-card rounded-xl p-5">
+      <h3 data-template-id="tool6-name" class="canva-text font-bold mb-1" style="font-weight: 700; font-style: normal; font-size: 19px;">Power BI &amp; Tableau</h3>
+      <p data-template-id="tool6-desc" class="canva-text text-sm" style="color: var(--text2); font-weight: 400; font-style: normal; font-size: 16px;">Ferramentas BI para dashboards interativos sem código.</p>
+     </div>
+    </div>
+   </section><!-- ML -->
+   <section class="section" id="sec-ml">
+    <div class="flex items-center justify-between mb-4">
+     <h2 data-template-id="ml-title" class="canva-text font-bold" style="font-weight: 700; font-style: normal; font-size: 24px;">Machine Learning &amp; IA</h2><button onclick="markComplete('ml')" class="complete-btn text-xs px-3 py-1 rounded-full border" style="border-color:var(--accent);color:var(--accent)">✓ Concluir</button>
+    </div><img data-template-id="ml-img" class="canva-image w-full h-48 object-cover rounded-xl mb-6" loading="lazy" src="https://images.pexels.com/photos/8386440/pexels-photo-8386440.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1280" alt="A robotic hand reaching into a digital network on a blue background, symbolizing AI technology">
+    <p data-template-id="ml-intro" class="canva-text mb-6 leading-relaxed" style="color: var(--text2); font-weight: 400; font-style: normal; font-size: 16px;">Machine Learning é a capacidade de sistemas aprenderem padrões nos dados sem serem explicitamente programados.</p>
+    <div class="grid md:grid-cols-3 gap-4 mb-6">
+     <div class="app-card rounded-xl p-5">
+      <h4 data-template-id="ml-card1-title" class="canva-text font-bold mb-2" style="font-weight: 700; font-style: normal; font-size: 16px;">Aprendizado Supervisionado</h4>
+      <p data-template-id="ml-card1-desc" class="canva-text text-sm" style="color: var(--text2); font-weight: 400; font-style: normal; font-size: 16px;">Dados rotulados (entrada→saída). Classificação (spam/não-spam), regressão (previsão de preço).</p>
+     </div>
+     <div class="app-card rounded-xl p-5">
+      <h4 data-template-id="ml-card2-title" class="canva-text font-bold mb-2" style="font-weight: 700; font-style: normal; font-size: 16px;">Aprendizado Não-Supervisionado</h4>
+      <p data-template-id="ml-card2-desc" class="canva-text text-sm" style="color: var(--text2); font-weight: 400; font-style: normal; font-size: 16px;">Encontra padrões em dados não-rotulados. Clustering, redução dimensionalidade.</p>
+     </div>
+     <div class="app-card rounded-xl p-5">
+      <h4 data-template-id="ml-card3-title" class="canva-text font-bold mb-2" style="font-weight: 700; font-style: normal; font-size: 16px;">Aprendizado por Reforço</h4>
+      <p data-template-id="ml-card3-desc" class="canva-text text-sm" style="color: var(--text2); font-weight: 400; font-style: normal; font-size: 16px;">Aprende através de recompensas/punições. AlphaGo, robôs autônomos.</p>
+     </div>
+    </div>
+    <div class="info-box">
+     <p data-template-id="ml-pipeline" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 16px;">ℹ️ Pipeline ML: Coleta → Preparação → Feature Engineering → Treinamento → Avaliação → Deploy → Monitoramento.</p>
+    </div>
+    <div class="warn-box mt-4">
+     <p data-template-id="ml-warn" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 16px;">⚠️ 90% de projetos de ML falham. Razões: dados ruins, falta de definição de sucesso, deployment complexo.</p>
+    </div>
+   </section><!-- GOVERNANÇA -->
+   <section class="section" id="sec-governance">
+    <div class="flex items-center justify-between mb-4">
+     <h2 data-template-id="gov-title" class="canva-text font-bold" style="font-weight: 700; font-style: normal; font-size: 24px;">Governança e Segurança de Dados</h2><button onclick="markComplete('governance')" class="complete-btn text-xs px-3 py-1 rounded-full border" style="border-color:var(--accent);color:var(--accent)">✓ Concluir</button>
+    </div><img data-template-id="gov-img" class="canva-image w-full h-48 object-cover rounded-xl mb-6" loading="lazy" src="https://images.pexels.com/photos/60504/security-protection-anti-virus-software-60504.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1280" alt="Close-up view of a mouse cursor over digital security text on display">
+    <p data-template-id="gov-intro" class="canva-text mb-6 leading-relaxed" style="color: var(--text2); font-weight: 400; font-style: normal; font-size: 16px;">À medida que empresas acumulam mais dados sensíveis, governança e segurança se tornam críticas.</p>
+    <div class="grid md:grid-cols-2 gap-4 mb-6">
+     <div class="info-box">
+      <p data-template-id="gov-p1" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 16px;">🔐 Segurança: Controle de acesso, criptografia, auditoria.</p>
+     </div>
+     <div class="info-box">
+      <p data-template-id="gov-p2" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 16px;">📋 Conformidade: Aderência a LGPD, GDPR, HIPAA.</p>
+     </div>
+     <div class="info-box">
+      <p data-template-id="gov-p3" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 16px;">📊 Qualidade: Dados precisos, completos e consistentes.</p>
+     </div>
+     <div class="info-box">
+      <p data-template-id="gov-p4" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 16px;">📝 Documentação: Metadados, lineage, Data Dictionary.</p>
+     </div>
+    </div>
+    <div class="warn-box">
+     <p data-template-id="gov-lgpd-warn" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 16px;">⚠️ LGPD: consentimento, finalidade limitada, necessidade, transparência. Multas até 2% do faturamento (R$ 50M).</p>
+    </div>
+   </section><!-- CÓDIGO -->
+   <section class="section" id="sec-code">
+    <div class="flex items-center justify-between mb-4">
+     <h2 data-template-id="code-title" class="canva-text font-bold" style="font-weight: 700; font-style: normal; font-size: 24px;">Exemplos de Código em Produção</h2><button onclick="markComplete('code')" class="complete-btn text-xs px-3 py-1 rounded-full border" style="border-color:var(--accent);color:var(--accent)">✓ Concluir</button>
+    </div>
+    <p data-template-id="code-intro" class="canva-text mb-6" style="color: var(--text2); font-weight: 400; font-style: normal; font-size: 16px;">Vejamos exemplos práticos de como dados são consultados e processados em ambiente real.</p>
+    <h3 class="font-bold text-lg mb-2">🗄️ SQL — Consulta Agregada</h3>
+    <div class="code-block mb-6">
+     <pre><span class="keyword">SELECT</span> categoria,
+       <span class="func">COUNT</span>(*) <span class="keyword">AS</span> total,
+       <span class="func">AVG</span>(valor) <span class="keyword">AS</span> media_valor
+<span class="keyword">FROM</span> vendas
+<span class="keyword">WHERE</span> data_venda &gt;= <span class="string">'2025-01-01'</span>
+<span class="keyword">GROUP BY</span> categoria
+<span class="keyword">HAVING</span> <span class="func">COUNT</span>(*) &gt; 100
+<span class="keyword">ORDER BY</span> total <span class="keyword">DESC</span>
+<span class="keyword">LIMIT</span> 10;</pre>
+    </div>
+    <h3 class="font-bold text-lg mb-2">🐍 Python — Análise com Pandas</h3>
+    <div class="code-block mb-6">
+     <pre><span class="keyword">import</span> pandas <span class="keyword">as</span> pd
+<span class="keyword">import</span> matplotlib.pyplot <span class="keyword">as</span> plt
+
+df = pd.<span class="func">read_csv</span>(<span class="string">'vendas.csv'</span>)
+df = df.<span class="func">dropna</span>().<span class="func">drop_duplicates</span>()
+df[<span class="string">'data'</span>] = pd.<span class="func">to_datetime</span>(df[<span class="string">'data'</span>])
+
+resumo = df.<span class="func">groupby</span>(<span class="string">'categoria'</span>).agg(
+    total=(<span class="string">'valor'</span>, <span class="string">'sum'</span>),
+    media=(<span class="string">'valor'</span>, <span class="string">'mean'</span>)
+).<span class="func">sort_values</span>(<span class="string">'total'</span>, ascending=<span class="keyword">False</span>)
+
+resumo[<span class="string">'total'</span>].<span class="func">plot</span>(kind=<span class="string">'bar'</span>)
+plt.<span class="func">title</span>(<span class="string">'Receita por Categoria'</span>)
+plt.<span class="func">show</span>()</pre>
+    </div>
+    <h3 class="font-bold text-lg mb-2">⚡ PySpark — Processamento Distribuído</h3>
+    <div class="code-block">
+     <pre><span class="keyword">from</span> pyspark.sql <span class="keyword">import</span> SparkSession
+<span class="keyword">from</span> pyspark.sql.functions <span class="keyword">import</span> col, count, avg, when
+
+spark = SparkSession.builder \
+    .appName(<span class="string">"BigDataAnalytics"</span>) \
+    .getOrCreate()
+
+df = spark.read.parquet(<span class="string">"s3://dados/vendas/"</span>)
+
+resultado = df \
+    .filter(col(<span class="string">"ano"</span>) == 2025) \
+    .withColumn(<span class="string">"faixa"</span>, when(col(<span class="string">"valor"</span>) &gt; 1000, <span class="string">"alto"</span>).otherwise(<span class="string">"baixo"</span>)) \
+    .groupBy(<span class="string">"categoria"</span>, <span class="string">"faixa"</span>) \
+    .agg(count(<span class="string">"*"</span>).alias(<span class="string">"total"</span>),
+         avg(<span class="string">"valor"</span>).alias(<span class="string">"media"</span>))
+
+resultado.show()</pre>
+    </div>
+   </section><!-- MAPA MENTAL -->
+   <section class="section" id="sec-mindmap">
+    <div class="flex items-center justify-between mb-4">
+     <h2 data-template-id="mm-title" class="canva-text font-bold" style="font-weight: 700; font-style: normal; font-size: 24px;">Mapa Mental - Estrutura Completa</h2><button onclick="markComplete('mindmap')" class="complete-btn text-xs px-3 py-1 rounded-full border" style="border-color:var(--accent);color:var(--accent)">✓ Concluir</button>
+    </div>
+    <div class="flex flex-col items-center gap-6">
+     <div class="mind-map-node text-lg">
+      🧠 Inteligência de Dados
+     </div>
+     <div class="flex flex-wrap justify-center gap-3">
+      <div class="mind-map-child">
+       📥 Coleta
+      </div>
+      <div class="mind-map-child">
+       🧹 Limpeza
+      </div>
+      <div class="mind-map-child">
+       💾 Armazenamento
+      </div>
+      <div class="mind-map-child">
+       ⚙️ Processamento
+      </div>
+      <div class="mind-map-child">
+       📊 Visualização
+      </div>
+      <div class="mind-map-child">
+       🤖 ML
+      </div>
+     </div>
+     <div class="w-0.5 h-6" style="background:var(--accent)"></div>
+     <div class="mind-map-node text-lg">
+      💾 Big Data (5V's)
+     </div>
+     <div class="flex flex-wrap justify-center gap-3">
+      <div class="mind-map-child">
+       Volume
+      </div>
+      <div class="mind-map-child">
+       Velocidade
+      </div>
+      <div class="mind-map-child">
+       Variedade
+      </div>
+      <div class="mind-map-child">
+       Veracidade
+      </div>
+      <div class="mind-map-child">
+       Valor
+      </div>
+     </div>
+     <div class="w-0.5 h-6" style="background:var(--accent)"></div>
+     <div class="mind-map-node text-lg">
+      🛠️ Ferramentas
+     </div>
+     <div class="flex flex-wrap justify-center gap-3">
+      <div class="mind-map-child">
+       Hadoop
+      </div>
+      <div class="mind-map-child">
+       Spark
+      </div>
+      <div class="mind-map-child">
+       Kafka
+      </div>
+      <div class="mind-map-child">
+       SQL
+      </div>
+      <div class="mind-map-child">
+       Python
+      </div>
+      <div class="mind-map-child">
+       Power BI
+      </div>
+     </div>
+     <div class="w-0.5 h-6" style="background:var(--accent)"></div>
+     <div class="mind-map-node text-lg">
+      🏗️ Arquitetura
+     </div>
+     <div class="flex flex-wrap justify-center gap-3">
+      <div class="mind-map-child">
+       Data Lake
+      </div>
+      <div class="mind-map-child">
+       Data Warehouse
+      </div>
+      <div class="mind-map-child">
+       Lakehouse
+      </div>
+      <div class="mind-map-child">
+       ETL/ELT
+      </div>
+     </div>
+    </div>
+   </section><!-- FLASHCARDS -->
+   <section class="section" id="sec-flashcards">
+    <div class="flex items-center justify-between mb-4">
+     <h2 data-template-id="fc-title" class="canva-text font-bold" style="font-weight: 700; font-style: normal; font-size: 24px;">Flashcards de Revisão</h2><button onclick="markComplete('flashcards')" class="complete-btn text-xs px-3 py-1 rounded-full border" style="border-color:var(--accent);color:var(--accent)">✓ Concluir</button>
+    </div>
+    <p data-template-id="fc-subtitle" class="canva-text text-sm mb-6" style="color: var(--text2); font-weight: 400; font-style: normal; font-size: 16px;">Clique em qualquer flashcard para ver a resposta</p>
+    <div class="grid md:grid-cols-3 gap-4"><button type="button" class="flip-card h-48" aria-pressed="false">
+      <div class="flip-inner">
+       <div data-template-id="fc1-front" class="flip-front app-card shadow-md font-bold text-lg" style="background: rgb(255, 255, 255); font-weight: 400; font-style: normal; font-size: 16px;">O que é Big Data?</div>
+       <div data-template-id="fc1-back" class="flip-back shadow-md" style="background: linear-gradient(135deg, rgb(59, 130, 246), rgb(99, 102, 241));">
+        <p data-template-id="fc1-back-text" class="canva-text text-sm" style="color: rgb(255, 255, 255); font-weight: 400; font-style: normal; font-size: 16px;">Conjuntos de dados tão volumosos e complexos que tecnologias tradicionais são insuficientes. Caracterizado pelos 5 V's.</p>
+       </div>
+      </div></button> <button type="button" class="flip-card h-48" aria-pressed="false">
+      <div class="flip-inner">
+       <div data-template-id="fc2-front" class="flip-front app-card shadow-md font-bold text-lg" style="background: rgb(255, 255, 255); font-weight: 400; font-style: normal; font-size: 16px;">Qual é o modelo DIKW?</div>
+       <div data-template-id="fc2-back" class="flip-back shadow-md" style="background: linear-gradient(135deg, rgb(139, 92, 246), rgb(236, 72, 153));">
+        <p data-template-id="fc2-back-text" class="canva-text text-sm" style="color: rgb(255, 255, 255); font-weight: 400; font-style: normal; font-size: 16px;">Dados → Informação → Conhecimento → Inteligência. Cada nível adiciona contexto e valor.</p>
+       </div>
+      </div></button> <button type="button" class="flip-card h-48" aria-pressed="false">
+      <div class="flip-inner">
+       <div data-template-id="fc3-front" class="flip-front app-card shadow-md font-bold text-lg" style="background: rgb(255, 255, 255); font-weight: 400; font-style: normal; font-size: 16px;">Diferença ETL vs ELT?</div>
+       <div data-template-id="fc3-back" class="flip-back shadow-md" style="background: linear-gradient(135deg, rgb(5, 150, 105), rgb(13, 148, 136));">
+        <p data-template-id="fc3-back-text" class="canva-text text-sm" style="color: rgb(255, 255, 255); font-weight: 400; font-style: normal; font-size: 16px;">ETL: Extrair→Transformar→Carregar (tradicional). ELT: Extrair→Carregar→Transformar (moderno, flexível).</p>
+       </div>
+      </div></button> <button type="button" class="flip-card h-48" aria-pressed="false">
+      <div class="flip-inner">
+       <div data-template-id="fc4-front" class="flip-front app-card shadow-md font-bold text-lg" style="background: rgb(255, 255, 255); font-weight: 400; font-style: normal; font-size: 16px;">O que é Data Lake?</div>
+       <div data-template-id="fc4-back" class="flip-back shadow-md" style="background: linear-gradient(135deg, rgb(2, 132, 199), rgb(14, 165, 233));">
+        <p data-template-id="fc4-back-text" class="canva-text text-sm" style="color: rgb(255, 255, 255); font-weight: 400; font-style: normal; font-size: 16px;">Repositório que armazena dados em formato bruto (schema-on-read). Flexível mas requer boa governança.</p>
+       </div>
+      </div></button> <button type="button" class="flip-card h-48" aria-pressed="false">
+      <div class="flip-inner">
+       <div data-template-id="fc5-front" class="flip-front app-card shadow-md font-bold text-lg" style="background: rgb(255, 255, 255); font-weight: 400; font-style: normal; font-size: 16px;">O que é Data Warehouse?</div>
+       <div data-template-id="fc5-back" class="flip-back shadow-md" style="background: linear-gradient(135deg, rgb(124, 58, 237), rgb(168, 85, 247));">
+        <p data-template-id="fc5-back-text" class="canva-text text-sm" style="color: rgb(255, 255, 255); font-weight: 400; font-style: normal; font-size: 16px;">Banco otimizado para análise (OLAP). Dados estruturados, limpos, historicamente preservados.</p>
+       </div>
+      </div></button> <button type="button" class="flip-card h-48" aria-pressed="false">
+      <div class="flip-inner">
+       <div data-template-id="fc6-front" class="flip-front app-card shadow-md font-bold text-lg" style="background: rgb(255, 255, 255); font-weight: 400; font-style: normal; font-size: 16px;">Objetivo do ML?</div>
+       <div data-template-id="fc6-back" class="flip-back shadow-md" style="background: linear-gradient(135deg, rgb(220, 38, 38), rgb(249, 115, 22));">
+        <p data-template-id="fc6-back-text" class="canva-text text-sm" style="color: rgb(255, 255, 255); font-weight: 400; font-style: normal; font-size: 16px;">Construir modelos que aprendem padrões sem programação explícita, permitindo previsões em novos dados.</p>
+       </div>
+      </div></button> <button type="button" class="flip-card h-48" aria-pressed="false">
+      <div class="flip-inner">
+       <div data-template-id="fc7-front" class="flip-front app-card shadow-md font-bold text-lg" style="background: rgb(255, 255, 255); font-weight: 400; font-style: normal; font-size: 16px;">Feature Engineering?</div>
+       <div data-template-id="fc7-back" class="flip-back shadow-md" style="background: linear-gradient(135deg, rgb(202, 138, 4), rgb(234, 179, 8));">
+        <p data-template-id="fc7-back-text" class="canva-text text-sm" style="color: rgb(255, 255, 255); font-weight: 400; font-style: normal; font-size: 16px;">Criar novas variáveis a partir dos dados brutos para melhorar performance de modelos ML.</p>
+       </div>
+      </div></button> <button type="button" class="flip-card h-48" aria-pressed="false">
+      <div class="flip-inner">
+       <div data-template-id="fc8-front" class="flip-front app-card shadow-md font-bold text-lg" style="background: rgb(255, 255, 255); font-weight: 400; font-style: normal; font-size: 16px;">O que mede correlação?</div>
+       <div data-template-id="fc8-back" class="flip-back shadow-md" style="background: linear-gradient(135deg, rgb(15, 118, 110), rgb(20, 184, 166));">
+        <p data-template-id="fc8-back-text" class="canva-text text-sm" style="color: rgb(255, 255, 255); font-weight: 400; font-style: normal; font-size: 16px;">Força da relação linear entre duas variáveis. De -1 a +1. Correlação ≠ causação!</p>
+       </div>
+      </div></button> <button type="button" class="flip-card h-48" aria-pressed="false">
+      <div class="flip-inner">
+       <div data-template-id="fc9-front" class="flip-front app-card shadow-md font-bold text-lg" style="background: rgb(255, 255, 255); font-weight: 400; font-style: normal; font-size: 16px;">Pipeline de dados?</div>
+       <div data-template-id="fc9-back" class="flip-back shadow-md" style="background: linear-gradient(135deg, rgb(67, 56, 202), rgb(99, 102, 241));">
+        <p data-template-id="fc9-back-text" class="canva-text text-sm" style="color: rgb(255, 255, 255); font-weight: 400; font-style: normal; font-size: 16px;">Série de processos: ingestão → limpeza → transformação → armazenamento → análise.</p>
+       </div>
+      </div></button> <button type="button" class="flip-card h-48" aria-pressed="false">
+      <div class="flip-inner">
+       <div data-template-id="fc10-front" class="flip-front app-card shadow-md font-bold text-lg" style="background: rgb(255, 255, 255); font-weight: 400; font-style: normal; font-size: 16px;">O que é Lakehouse?</div>
+       <div data-template-id="fc10-back" class="flip-back shadow-md" style="background: linear-gradient(135deg, rgb(190, 18, 60), rgb(225, 29, 72));">
+        <p data-template-id="fc10-back-text" class="canva-text text-sm" style="color: rgb(255, 255, 255); font-weight: 400; font-style: normal; font-size: 16px;">Arquitetura híbrida: Data Lake (flexibilidade) + Data Warehouse (performance). Formato aberto com ACID.</p>
+       </div>
+      </div></button> <button type="button" class="flip-card h-48" aria-pressed="false">
+      <div class="flip-inner">
+       <div data-template-id="fc11-front" class="flip-front app-card shadow-md font-bold text-lg" style="background: rgb(255, 255, 255); font-weight: 400; font-style: normal; font-size: 16px;">Ferramentas para BI?</div>
+       <div data-template-id="fc11-back" class="flip-back shadow-md" style="background: linear-gradient(135deg, rgb(29, 78, 216), rgb(59, 130, 246));">
+        <p data-template-id="fc11-back-text" class="canva-text text-sm" style="color: rgb(255, 255, 255); font-weight: 400; font-style: normal; font-size: 16px;">Power BI (Microsoft), Tableau, Looker, Qlik Sense. Dashboards interativos sem código.</p>
+       </div>
+      </div></button> <button type="button" class="flip-card h-48" aria-pressed="false">
+      <div class="flip-inner">
+       <div data-template-id="fc12-front" class="flip-front app-card shadow-md font-bold text-lg" style="background: rgb(255, 255, 255); font-weight: 400; font-style: normal; font-size: 16px;">Distribuição normal?</div>
+       <div data-template-id="fc12-back" class="flip-back shadow-md" style="background: linear-gradient(135deg, rgb(147, 51, 234), rgb(192, 38, 211));">
+        <p data-template-id="fc12-back-text" class="canva-text text-sm" style="color: rgb(255, 255, 255); font-weight: 400; font-style: normal; font-size: 16px;">Simétrica: 68% em 1σ, 95% em 2σ, 99.7% em 3σ da média. Fundamental em estatística.</p>
+       </div>
+      </div></button>
+    </div>
+   </section><!-- QUESTÕES -->
+   <section class="section" id="sec-quiz">
+    <div class="flex items-center justify-between mb-4">
+     <h2 data-template-id="quiz-title" class="canva-text font-bold" style="font-weight: 700; font-style: normal; font-size: 24px;">Teste Seus Conhecimentos</h2><button onclick="markComplete('quiz')" class="complete-btn text-xs px-3 py-1 rounded-full border" style="border-color:var(--accent);color:var(--accent)">✓ Concluir</button>
+    </div>
+    <div class="space-y-8" id="quiz-container">
+     <div class="app-card rounded-xl p-6 quiz-item">
+      <p data-template-id="q1-text" class="canva-text font-semibold mb-4" style="font-weight: 600; font-style: normal; font-size: 16px;">Qual desses é um dos 5 V's do Big Data?</p>
+      <div class="space-y-2"><button type="button" class="quiz-option w-full text-left p-3 rounded-lg border" data-correct="false" onclick="checkAnswer(this)"><span data-template-id="q1-a" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 16px;">Versatilidade</span></button> <button type="button" class="quiz-option w-full text-left p-3 rounded-lg border" data-correct="true" onclick="checkAnswer(this)"><span data-template-id="q1-b" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 16px;">Velocidade</span></button> <button type="button" class="quiz-option w-full text-left p-3 rounded-lg border" data-correct="false" onclick="checkAnswer(this)"><span data-template-id="q1-c" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 16px;">Validação</span></button> <button type="button" class="quiz-option w-full text-left p-3 rounded-lg border" data-correct="false" onclick="checkAnswer(this)"><span data-template-id="q1-d" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 16px;">Venda</span></button>
+      </div>
+      <p class="quiz-feedback hidden mt-3 text-sm font-medium p-3 rounded-lg"></p>
+     </div>
+     <div class="app-card rounded-xl p-6 quiz-item">
+      <p data-template-id="q2-text" class="canva-text font-semibold mb-4" style="font-weight: 600; font-style: normal; font-size: 16px;">No modelo DIKW, dados com contexto são:</p>
+      <div class="space-y-2"><button type="button" class="quiz-option w-full text-left p-3 rounded-lg border" data-correct="false" onclick="checkAnswer(this)"><span data-template-id="q2-a" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 16px;">Dados</span></button> <button type="button" class="quiz-option w-full text-left p-3 rounded-lg border" data-correct="false" onclick="checkAnswer(this)"><span data-template-id="q2-b" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 16px;">Conhecimento</span></button> <button type="button" class="quiz-option w-full text-left p-3 rounded-lg border" data-correct="true" onclick="checkAnswer(this)"><span data-template-id="q2-c" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 16px;">Informação</span></button> <button type="button" class="quiz-option w-full text-left p-3 rounded-lg border" data-correct="false" onclick="checkAnswer(this)"><span data-template-id="q2-d" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 16px;">Inteligência</span></button>
+      </div>
+      <p class="quiz-feedback hidden mt-3 text-sm font-medium p-3 rounded-lg"></p>
+     </div>
+     <div class="app-card rounded-xl p-6 quiz-item">
+      <p data-template-id="q3-text" class="canva-text font-semibold mb-4" style="font-weight: 600; font-style: normal; font-size: 16px;">Qual ferramenta é melhor para Big Data distribuído?</p>
+      <div class="space-y-2"><button type="button" class="quiz-option w-full text-left p-3 rounded-lg border" data-correct="true" onclick="checkAnswer(this)"><span data-template-id="q3-a" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 16px;">Apache Spark</span></button> <button type="button" class="quiz-option w-full text-left p-3 rounded-lg border" data-correct="false" onclick="checkAnswer(this)"><span data-template-id="q3-b" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 16px;">Excel</span></button> <button type="button" class="quiz-option w-full text-left p-3 rounded-lg border" data-correct="false" onclick="checkAnswer(this)"><span data-template-id="q3-c" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 16px;">Notepad</span></button> <button type="button" class="quiz-option w-full text-left p-3 rounded-lg border" data-correct="false" onclick="checkAnswer(this)"><span data-template-id="q3-d" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 16px;">Word</span></button>
+      </div>
+      <p class="quiz-feedback hidden mt-3 text-sm font-medium p-3 rounded-lg"></p>
+     </div>
+     <div class="app-card rounded-xl p-6 quiz-item">
+      <p data-template-id="q4-text" class="canva-text font-semibold mb-4" style="font-weight: 600; font-style: normal; font-size: 16px;">ETL significa: Extract, Transform, ____?</p>
+      <div class="space-y-2"><button type="button" class="quiz-option w-full text-left p-3 rounded-lg border" data-correct="false" onclick="checkAnswer(this)"><span data-template-id="q4-a" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 16px;">Transit</span></button> <button type="button" class="quiz-option w-full text-left p-3 rounded-lg border" data-correct="true" onclick="checkAnswer(this)"><span data-template-id="q4-b" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 16px;">Load</span></button> <button type="button" class="quiz-option w-full text-left p-3 rounded-lg border" data-correct="false" onclick="checkAnswer(this)"><span data-template-id="q4-c" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 16px;">Transmit</span></button> <button type="button" class="quiz-option w-full text-left p-3 rounded-lg border" data-correct="false" onclick="checkAnswer(this)"><span data-template-id="q4-d" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 16px;">Transport</span></button>
+      </div>
+      <p class="quiz-feedback hidden mt-3 text-sm font-medium p-3 rounded-lg"></p>
+     </div>
+     <div class="app-card rounded-xl p-6 quiz-item">
+      <p data-template-id="q5-text" class="canva-text font-semibold mb-4" style="font-weight: 600; font-style: normal; font-size: 16px;">Diferença principal entre Data Lake e Data Warehouse?</p>
+      <div class="space-y-2"><button type="button" class="quiz-option w-full text-left p-3 rounded-lg border" data-correct="false" onclick="checkAnswer(this)"><span data-template-id="q5-a" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 16px;">Data Lake é mais caro</span></button> <button type="button" class="quiz-option w-full text-left p-3 rounded-lg border" data-correct="false" onclick="checkAnswer(this)"><span data-template-id="q5-b" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 16px;">DW armazena dados brutos</span></button> <button type="button" class="quiz-option w-full text-left p-3 rounded-lg border" data-correct="true" onclick="checkAnswer(this)"><span data-template-id="q5-c" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 16px;">Data Lake é schema-on-read; DW é schema-on-write</span></button> <button type="button" class="quiz-option w-full text-left p-3 rounded-lg border" data-correct="false" onclick="checkAnswer(this)"><span data-template-id="q5-d" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 16px;">Não há diferença</span></button>
+      </div>
+      <p class="quiz-feedback hidden mt-3 text-sm font-medium p-3 rounded-lg"></p>
+     </div>
+     <div class="app-card rounded-xl p-6 quiz-item">
+      <p data-template-id="q6-text" class="canva-text font-semibold mb-4" style="font-weight: 600; font-style: normal; font-size: 16px;">Qual análise responde 'Por que isso aconteceu?'</p>
+      <div class="space-y-2"><button type="button" class="quiz-option w-full text-left p-3 rounded-lg border" data-correct="false" onclick="checkAnswer(this)"><span data-template-id="q6-a" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 16px;">Descritiva</span></button> <button type="button" class="quiz-option w-full text-left p-3 rounded-lg border" data-correct="true" onclick="checkAnswer(this)"><span data-template-id="q6-b" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 16px;">Diagnóstica</span></button> <button type="button" class="quiz-option w-full text-left p-3 rounded-lg border" data-correct="false" onclick="checkAnswer(this)"><span data-template-id="q6-c" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 16px;">Preditiva</span></button> <button type="button" class="quiz-option w-full text-left p-3 rounded-lg border" data-correct="false" onclick="checkAnswer(this)"><span data-template-id="q6-d" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 16px;">Prescritiva</span></button>
+      </div>
+      <p class="quiz-feedback hidden mt-3 text-sm font-medium p-3 rounded-lg"></p>
+     </div>
+     <div class="app-card rounded-xl p-6 quiz-item">
+      <p data-template-id="q7-text" class="canva-text font-semibold mb-4" style="font-weight: 600; font-style: normal; font-size: 16px;">Na distribuição normal, qual % está em 1 desvio padrão?</p>
+      <div class="space-y-2"><button type="button" class="quiz-option w-full text-left p-3 rounded-lg border" data-correct="true" onclick="checkAnswer(this)"><span data-template-id="q7-a" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 16px;">68%</span></button> <button type="button" class="quiz-option w-full text-left p-3 rounded-lg border" data-correct="false" onclick="checkAnswer(this)"><span data-template-id="q7-b" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 16px;">95%</span></button> <button type="button" class="quiz-option w-full text-left p-3 rounded-lg border" data-correct="false" onclick="checkAnswer(this)"><span data-template-id="q7-c" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 16px;">50%</span></button> <button type="button" class="quiz-option w-full text-left p-3 rounded-lg border" data-correct="false" onclick="checkAnswer(this)"><span data-template-id="q7-d" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 16px;">99.7%</span></button>
+      </div>
+      <p class="quiz-feedback hidden mt-3 text-sm font-medium p-3 rounded-lg"></p>
+     </div>
+     <div class="app-card rounded-xl p-6 quiz-item">
+      <p data-template-id="q8-text" class="canva-text font-semibold mb-4" style="font-weight: 600; font-style: normal; font-size: 16px;">Qual é o principal objetivo da LGPD?</p>
+      <div class="space-y-2"><button type="button" class="quiz-option w-full text-left p-3 rounded-lg border" data-correct="false" onclick="checkAnswer(this)"><span data-template-id="q8-a" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 16px;">Aumentar vendas</span></button> <button type="button" class="quiz-option w-full text-left p-3 rounded-lg border" data-correct="false" onclick="checkAnswer(this)"><span data-template-id="q8-b" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 16px;">Reduzir custo de TI</span></button> <button type="button" class="quiz-option w-full text-left p-3 rounded-lg border" data-correct="true" onclick="checkAnswer(this)"><span data-template-id="q8-c" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 16px;">Proteger dados pessoais</span></button> <button type="button" class="quiz-option w-full text-left p-3 rounded-lg border" data-correct="false" onclick="checkAnswer(this)"><span data-template-id="q8-d" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 16px;">Eliminar competição</span></button>
+      </div>
+      <p class="quiz-feedback hidden mt-3 text-sm font-medium p-3 rounded-lg"></p>
+     </div>
+    </div>
+   </section><!-- PROJETOS -->
+   <section class="section" id="sec-projects">
+    <div class="flex items-center justify-between mb-4">
+     <h2 data-template-id="projects-title" class="canva-text font-bold" style="font-weight: 700; font-style: normal; font-size: 24px;">Projetos Práticos para Aprender</h2><button onclick="markComplete('projects')" class="complete-btn text-xs px-3 py-1 rounded-full border" style="border-color:var(--accent);color:var(--accent)">✓ Concluir</button>
+    </div>
+    <p data-template-id="projects-intro" class="canva-text mb-6 leading-relaxed" style="color: var(--text2); font-weight: 400; font-style: normal; font-size: 16px;">A melhor forma de aprender análise de dados é praticando. Aqui estão 4 projetos de crescente dificuldade.</p>
+    <div class="space-y-6">
+     <div class="app-card rounded-xl p-6 border-l-4 border-blue-500">
+      <h3 data-template-id="proj1-title" class="canva-text font-bold mb-2" style="font-weight: 700; font-style: normal; font-size: 19px;">Projeto 1: Análise Exploratória de Dataset Público</h3>
+      <p data-template-id="proj1-desc" class="canva-text text-sm mb-3" style="color: var(--text2); font-weight: 400; font-style: normal; font-size: 16px;">Escolha um dataset público (Kaggle), importe em Python, e crie análises descritivas com visualizações.</p>
+      <p data-template-id="proj1-output" class="canva-text text-xs" style="font-weight: 400; font-style: normal; font-size: 16px;">📊 Saída: Dashboard interativo com distribuições, correlações e insights.</p>
+     </div>
+     <div class="app-card rounded-xl p-6 border-l-4 border-purple-500">
+      <h3 data-template-id="proj2-title" class="canva-text font-bold mb-2" style="font-weight: 700; font-style: normal; font-size: 19px;">Projeto 2: Pipeline ETL com Dados Reais</h3>
+      <p data-template-id="proj2-desc" class="canva-text text-sm mb-3" style="color: var(--text2); font-weight: 400; font-style: normal; font-size: 16px;">Construir pipeline que extrai dados de API, limpa, transforma e carrega em banco de dados.</p>
+      <p data-template-id="proj2-output" class="canva-text text-xs" style="font-weight: 400; font-style: normal; font-size: 16px;">📊 Saída: Pipeline automatizado que executa diariamente.</p>
+     </div>
+     <div class="app-card rounded-xl p-6 border-l-4 border-orange-500">
+      <h3 data-template-id="proj3-title" class="canva-text font-bold mb-2" style="font-weight: 700; font-style: normal; font-size: 19px;">Projeto 3: Modelo de Machine Learning</h3>
+      <p data-template-id="proj3-desc" class="canva-text text-sm mb-3" style="color: var(--text2); font-weight: 400; font-style: normal; font-size: 16px;">Treinar modelo ML para previsão (classificação ou regressão) e avaliar performance.</p>
+      <p data-template-id="proj3-output" class="canva-text text-xs" style="font-weight: 400; font-style: normal; font-size: 16px;">📊 Saída: Modelo com &gt;85% acurácia, disponível via API.</p>
+     </div>
+     <div class="app-card rounded-xl p-6 border-l-4 border-green-500">
+      <h3 data-template-id="proj4-title" class="canva-text font-bold mb-2" style="font-weight: 700; font-style: normal; font-size: 19px;">Projeto 4: Data Lake em Nuvem Completo</h3>
+      <p data-template-id="proj4-desc" class="canva-text text-sm mb-3" style="color: var(--text2); font-weight: 400; font-style: normal; font-size: 16px;">Implementar arquitetura de dados em nuvem: ingestão → transformação → análise com governança.</p>
+      <p data-template-id="proj4-output" class="canva-text text-xs" style="font-weight: 400; font-style: normal; font-size: 16px;">📊 Saída: Arquitetura escalável processando terabytes diariamente.</p>
+     </div>
+    </div>
+    <div class="warn-box mt-6">
+     <p data-template-id="projects-note" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 16px;">💡 Estes projetos reproduzem cenários reais. Completá-los prepara você para uma carreira em dados.</p>
+    </div>
+   </section>
+  </main>
+  <footer class="text-center py-6 text-sm border-t mt-8" style="border-color:var(--border);color:var(--text2)">
+   <p data-template-id="footer-text" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 16px;">© 2026 Apostila de Big Data e Inteligência de Dados | Todos os direitos reservados</p>
+  </footer>
+  <script src="/_sdk/editing_sdk.js"></script>
+  <script>
+    const TABS = ['intro','lifecycle','companies','economy','evolution','dikw','bigdata','pipeline','warehouse','stats','analytics','tools','ml','governance','code','mindmap','flashcards','quiz','projects'];
+    let completed = JSON.parse(localStorage.getItem('apostila-completed') || '[]');
+
+    // Tab navigation
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+        btn.classList.add('tab-active');
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.getElementById('sec-' + btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // Flip cards
+    document.querySelectorAll('.flip-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const flipped = card.classList.toggle('is-flipped');
+        card.setAttribute('aria-pressed', String(flipped));
+      });
+    });
+
+    // Quiz
+    function checkAnswer(btn) {
+      const item = btn.closest('.quiz-item');
+      if (item.dataset.answered) return;
+      item.dataset.answered = 'true';
+      const isCorrect = btn.dataset.correct === 'true';
+      const feedback = item.querySelector('.quiz-feedback');
+      item.querySelectorAll('.quiz-option').forEach(o => {
+        o.disabled = true;
+        if (o.dataset.correct === 'true') o.classList.add('quiz-correct');
+      });
+      if (isCorrect) {
+        btn.classList.add('quiz-correct');
+        feedback.textContent = '✅ Correto! Parabéns!';
+        feedback.className = 'quiz-feedback mt-3 text-sm font-medium p-3 rounded-lg bg-green-50 text-green-700';
+      } else {
+        btn.classList.add('quiz-wrong');
+        feedback.textContent = '❌ Incorreto. Veja a resposta em verde.';
+        feedback.className = 'quiz-feedback mt-3 text-sm font-medium p-3 rounded-lg bg-red-50 text-red-700';
+      }
+    }
+
+    // Dark mode
+    function toggleDark() {
+      document.documentElement.classList.toggle('dark');
+      localStorage.setItem('apostila-dark', document.documentElement.classList.contains('dark'));
+    }
+    if (localStorage.getItem('apostila-dark') === 'true') document.documentElement.classList.add('dark');
+
+    // Module completion
+    function markComplete(tab) {
+      if (!completed.includes(tab)) {
+        completed.push(tab);
+        localStorage.setItem('apostila-completed', JSON.stringify(completed));
+      }
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const pct = (completed.length / TABS.length) * 100;
+      document.getElementById('progress-bar').style.width = pct + '%';
+      document.getElementById('completion-count').textContent = completed.length + '/' + TABS.length;
+      const dots = document.getElementById('completion-dots');
+      dots.innerHTML = TABS.map(t => {
+        const done = completed.includes(t);
+        return `<span class="inline-block w-3 h-3 rounded-full ${done ? 'bg-green-500' : 'bg-gray-300'}" title="${t}"></span>`;
+      }).join('');
+    }
+    updateProgress();
+
+    // Search
+    function openSearch() {
+      document.getElementById('search-overlay').classList.add('active');
+      document.getElementById('search-input').focus();
+    }
+    function closeSearch() {
+      document.getElementById('search-overlay').classList.remove('active');
+      document.getElementById('search-input').value = '';
+      document.getElementById('search-results').innerHTML = '';
+    }
+    document.getElementById('search-input').addEventListener('input', function() {
+      const q = this.value.toLowerCase().trim();
+      const results = document.getElementById('search-results');
+      if (q.length < 2) { results.innerHTML = ''; return; }
+      const matches = [];
+      TABS.forEach(tab => {
+        const sec = document.getElementById('sec-' + tab);
+        if (sec && sec.textContent.toLowerCase().includes(q)) {
+          matches.push(tab);
+        }
+      });
+      results.innerHTML = matches.slice(0, 8).map(t =>
+        `<button class="w-full text-left p-3 rounded-lg hover:bg-gray-100 dark:hover:bg-slate-700 text-sm" onclick="goToTab('${t}')">${t.charAt(0).toUpperCase() + t.slice(1)}</button>`
+      ).join('') || '<p class="text-sm text-gray-500 p-3">Nenhum resultado</p>';
+    });
+    function goToTab(tab) {
+      closeSearch();
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+      const btn = document.querySelector(`[data-tab="${tab}"]`);
+      if (btn) btn.classList.add('tab-active');
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.getElementById('sec-' + tab).classList.add('active');
+    }
+    document.getElementById('search-overlay').addEventListener('click', function(e) {
+      if (e.target === this) closeSearch();
+    });
+
+    lucide.createIcons();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a116a21ed05e5285',t:'MTc4MjQxODQxMS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script>
+</body></html>

@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="pt-BR"><head><script src="/_sdk/telemetry_sdk.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prática Formativa Extensionista</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'DM Sans', sans-serif; }
+    :root {
+      --bg: #f0fdf4; --bg2: #ffffff; --text: #1a2e1a; --text2: #4a5e4a;
+      --accent: #16a34a; --accent2: #dcfce7; --border: #bbf7d0;
+    }
+    .dark-mode {
+      --bg: #0f1a0f; --bg2: #1a2e1a; --text: #e8f5e8; --text2: #a3c9a3;
+      --accent: #4ade80; --accent2: #1a3a1a; --border: #2d5a2d;
+    }
+    body { background: var(--bg); color: var(--text); }
+    .card-bg { background: var(--bg2); border-color: var(--border); }
+    .text-secondary { color: var(--text2); }
+    .accent-bg { background: var(--accent); }
+    .accent-text { color: var(--accent); }
+    .accent-light { background: var(--accent2); }
+    .module-btn { transition: all 0.2s; }
+    .module-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(22,163,74,0.15); }
+    .module-btn.completed-mod { border-color: var(--accent); }
+    .flip-card { perspective: 1000px; cursor: pointer; }
+    .flip-inner { transition: transform 0.6s; transform-style: preserve-3d; position: relative; width: 100%; height: 100%; }
+    .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+    .flip-front, .flip-back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; border-radius: 12px; display: flex; align-items: center; justify-content: center; padding: 1.5rem; text-align: center; }
+    .flip-back { transform: rotateY(180deg); }
+    .topic-card { border-left: 3px solid var(--accent); }
+    .progress-fill { transition: width 0.5s ease; }
+    .view-home #home-view { display: block; }
+    .view-home #module-view { display: none; }
+    .view-module #home-view { display: none; }
+    .view-module #module-view { display: block; }
+  </style>
+  <script src="/_sdk/resizing_sdk.js" type="text/javascript"></script>
+ </head>
+ <body data-template-id="__page-root" class="min-h-screen view-home" style="background: rgb(240, 253, 244);">
+  <header class="w-full px-4 py-4 md:px-8 flex items-center justify-between">
+   <h1 data-template-id="app-title" class="canva-text font-bold accent-text" style="color: rgb(22, 163, 74); font-weight: 700; font-style: normal; font-size: 20px;">🌱 Prática Formativa Extensionista</h1><button id="dark-toggle" class="p-2 rounded-lg card-bg border" onclick="toggleDark()"> <i data-lucide="moon" style="width:20px;height:20px;color:var(--accent)"></i> </button>
+  </header>
+  <main class="w-full max-w-6xl mx-auto px-4 md:px-8 pb-12">
+   <!-- Hero -->
+   <div class="rounded-2xl overflow-hidden mb-6 relative" style="height:180px">
+    <img data-template-id="hero-img" class="canva-image w-full h-full object-cover" loading="lazy" src="https://images.pexels.com/photos/1072824/pexels-photo-1072824.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1280" alt="A young sapling held in hands symbolizes growth and sustainability.">
+    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-6">
+     <h2 data-template-id="hero-title" class="canva-text text-white font-bold text-2xl" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 24px;">Sustentabilidade e Inovação</h2>
+    </div>
+   </div><!-- Progress -->
+   <div class="mb-6 card-bg border rounded-xl p-4">
+    <div class="flex justify-between text-sm mb-2">
+     <span data-template-id="progress-label" class="canva-text font-medium" style="color: rgb(26, 46, 26); font-weight: 500; font-style: normal; font-size: 16px;">Seu Progresso</span> <span id="progress-text" class="text-secondary">0/21</span>
+    </div>
+    <div class="w-full h-3 rounded-full" style="background:var(--border)">
+     <div id="progress-bar" class="progress-fill h-3 rounded-full accent-bg" style="width:0%"></div>
+    </div>
+   </div><!-- Search -->
+   <div class="mb-6">
+    <input id="search-input" type="text" placeholder="Pesquisar módulos..." class="w-full px-4 py-3 rounded-xl border text-sm" style="background:var(--bg2);border-color:var(--border);color:var(--text)" oninput="filterHome()">
+   </div><!-- HOME VIEW: Module Grid -->
+   <div id="home-view">
+    <div id="module-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+   </div><!-- MODULE VIEW -->
+   <div id="module-view">
+    <button onclick="goHome()" class="mb-4 flex items-center gap-2 text-sm font-medium accent-text hover:opacity-70"> <i data-lucide="arrow-left" style="width:16px;height:16px"></i> <span data-template-id="back-btn" class="canva-text" style="color: rgb(22, 163, 74); font-weight: 500; font-style: normal; font-size: 16px;">Voltar aos Módulos</span> </button>
+    <div id="module-content"></div>
+   </div>
+  </main>
+  <script src="/_sdk/editing_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <script>
+    const MODULES = [
+      {id:'m1',icon:'📖',title:'Módulo 1 – Introdução à Extensão Universitária',topics:[
+        {t:'O que é Extensão Universitária',d:'A extensão universitária é um processo educativo, cultural e científico que articula o ensino e a pesquisa de forma indissociável, viabilizando a relação transformadora entre universidade e sociedade.'},
+        {t:'O que é Prática Formativa Extensionista',d:'É uma modalidade curricular obrigatória que integra atividades de extensão à formação acadêmica do estudante.'},
+        {t:'Objetivos da Extensão',d:'Promover a interação dialógica entre universidade e sociedade; contribuir para a formação cidadã do estudante.'},
+        {t:'Ensino, Pesquisa e Extensão',d:'Esses três pilares formam o tripé da universidade brasileira.'},
+        {t:'Papel Social da Universidade',d:'A universidade tem responsabilidade de contribuir para a superação das desigualdades sociais.'},
+        {t:'Desenvolvimento Sustentável na Extensão',d:'Os projetos extensionistas devem considerar os princípios da sustentabilidade.'},
+        {t:'O Estudante como Agente de Transformação',d:'Na extensão, o estudante se torna protagonista, aplicando saberes na prática.'},
+        {t:'Competências Desenvolvidas',d:'Pensamento crítico, comunicação interpessoal, trabalho em equipe, resolução de problemas.'},
+        {t:'Benefícios para a Comunidade',d:'Acesso a conhecimentos e tecnologias, fortalecimento de organizações locais.'},
+        {t:'Estudos de Caso',d:'Projetos de alfabetização, assessoria jurídica gratuita, atendimento de saúde em periferias.'}
+      ]},
+      {id:'m2',icon:'🌎',title:'Módulo 2 – Sustentabilidade',topics:[
+        {t:'Conceito de Sustentabilidade',d:'Capacidade de suprir as necessidades da geração presente sem comprometer as gerações futuras.'},
+        {t:'História da Sustentabilidade',d:'Conferência de Estocolmo (1972), ECO-92, Protocolo de Kyoto, Rio+20, Agenda 2030.'},
+        {t:'Desenvolvimento Sustentável',d:'Modelo que busca equilibrar crescimento econômico, inclusão social e proteção ambiental.'},
+        {t:'Pilar Ambiental',d:'Conservação dos recursos naturais, redução da poluição, proteção da biodiversidade.'},
+        {t:'Pilar Social',d:'Direitos humanos, igualdade de gênero, acesso à educação e saúde.'},
+        {t:'Pilar Econômico',d:'Geração de renda sustentável, economia circular, comércio justo.'},
+        {t:'Sustentabilidade nas Empresas',d:'Empresas integram práticas ESG em suas operações.'},
+        {t:'Economia Circular',d:'Modelo restaurativo que elimina o conceito de lixo.'},
+        {t:'Consumo Consciente',d:'Avaliar o impacto ambiental e social antes de consumir.'},
+        {t:'Produção Sustentável',d:'Fabricação que minimiza impactos ambientais negativos.'}
+      ]},
+      {id:'m3',icon:'🌍',title:'Módulo 3 – Agenda 2030 e ODS',topics:[
+        {t:'O que é a Agenda 2030',d:'Plano de ação global com 17 ODS adotado por 193 países.'},
+        {t:'ODS 1 a 6: Pessoas',d:'Pobreza, fome, saúde, educação, gênero, água.'},
+        {t:'ODS 7 a 12: Prosperidade',d:'Energia, trabalho, indústria, desigualdades, cidades, consumo.'},
+        {t:'ODS 13 a 17: Planeta e Parcerias',d:'Clima, oceanos, terra, paz, parcerias.'},
+        {t:'Como Aplicar os ODS',d:'Economizar água, reciclar, transporte coletivo, apoiar comércios locais.'},
+        {t:'Indicadores e Metas',d:'Cada ODS possui metas e indicadores mensuráveis.'},
+        {t:'Projetos Alinhados aos ODS',d:'Hortas comunitárias, alfabetização, coleta seletiva.'}
+      ]},
+      {id:'m4',icon:'🌿',title:'Módulo 4 – Meio Ambiente',topics:[
+        {t:'Poluição Ambiental',d:'Poluição do ar, água, solo e sonora.'},
+        {t:'Aquecimento Global',d:'Aumento da temperatura causado por gases de efeito estufa.'},
+        {t:'Mudanças Climáticas',d:'Secas, enchentes, ondas de calor.'},
+        {t:'Biodiversidade',d:'Brasil é o país mais megadiverso do mundo.'},
+        {t:'Desmatamento',d:'Amazônia e Cerrado são os biomas mais afetados.'},
+        {t:'Recursos Hídricos',d:'Água doce é apenas 2,5% do total.'},
+        {t:'Gestão Ambiental',d:'Licenciamento, EIA/RIMA, ISO 14001.'},
+        {t:'Conservação e Preservação',d:'Uso sustentável vs. manter intacto.'},
+        {t:'Recuperação Ambiental',d:'Reflorestamento, biorremediação.'}
+      ]},
+      {id:'m5',icon:'♻️',title:'Módulo 5 – Gestão de Resíduos',topics:[
+        {t:'Tipos de Resíduos',d:'Domiciliares, industriais, de saúde, radioativos.'},
+        {t:'Coleta Seletiva',d:'Separação por cor: papel, plástico, vidro, metal, orgânico.'},
+        {t:'Reciclagem',d:'Transformação de materiais descartados em novos produtos.'},
+        {t:'Compostagem',d:'Decomposição controlada de matéria orgânica.'},
+        {t:'Logística Reversa',d:'Fabricantes coletam produtos pós-consumo.'},
+        {t:'PNRS',d:'Lei 12.305/2010 sobre gestão de resíduos.'},
+        {t:'Educação Ambiental',d:'Conscientização sobre gestão de resíduos.'}
+      ]},
+      {id:'m6',icon:'💡',title:'Módulo 6 – Inovação',topics:[
+        {t:'O que é Inovação',d:'Criar valor a partir de novas ideias.'},
+        {t:'Tipos de Inovação',d:'Incremental, radical, disruptiva.'},
+        {t:'Inovação Social',d:'Soluções para problemas sociais.'},
+        {t:'Design Thinking',d:'Empatia, Definição, Ideação, Prototipagem, Teste.'},
+        {t:'Inovação Aberta',d:'Busca de ideias externamente.'},
+        {t:'Transformação Digital',d:'Integração de tecnologias digitais.'}
+      ]},
+      {id:'m7',icon:'🚀',title:'Módulo 7 – Empreendedorismo Social',topics:[
+        {t:'Conceito',d:'Negócios com objetivo de impacto social positivo.'},
+        {t:'Empresas Sociais',d:'Combinam missão social com sustentabilidade financeira.'},
+        {t:'ESG e Investimentos',d:'Critérios para avaliar empresas sustentáveis.'},
+        {t:'Economia Compartilhada',d:'Compartilhamento de bens e serviços.'},
+        {t:'Casos Brasileiros',d:'Gerando Falcões, Banco Palmas.'}
+      ]},
+      {id:'m8',icon:'🏢',title:'Módulo 8 – ESG',topics:[
+        {t:'O que é ESG',d:'Environmental, Social and Governance.'},
+        {t:'Environmental',d:'Emissões, resíduos, recursos naturais.'},
+        {t:'Social',d:'Trabalho, diversidade, comunidades.'},
+        {t:'Governance',d:'Transparência, ética, gestão de riscos.'},
+        {t:'Relatórios ESG',d:'GRI, SASB, TCFD, CDP.'}
+      ]},
+      {id:'m9',icon:'🌳',title:'Módulo 9 – Responsabilidade Social',topics:[
+        {t:'RSC',d:'Compromisso voluntário das empresas com a sociedade.'},
+        {t:'Inclusão Social',d:'Acesso igualitário a oportunidades.'},
+        {t:'Diversidade',d:'Valorização das diferenças.'},
+        {t:'Voluntariado',d:'Ação solidária não remunerada.'},
+        {t:'Projetos Comunitários',d:'Hortas, bibliotecas, cooperativas.'}
+      ]},
+      {id:'m10',icon:'🤝',title:'Módulo 10 – Projetos Extensionistas',topics:[
+        {t:'Como Elaborar',d:'Identificar necessidade, objetivos, metodologia.'},
+        {t:'Diagnóstico',d:'Levantamento de necessidades da comunidade.'},
+        {t:'Objetivos SMART',d:'Específicos, mensuráveis, alcançáveis.'},
+        {t:'Metodologia',d:'Atividades, técnicas, ferramentas.'},
+        {t:'Avaliação',d:'Indicadores quantitativos e qualitativos.'}
+      ]},
+      {id:'m11',icon:'📊',title:'Módulo 11 – Indicadores',topics:[
+        {t:'Indicadores Ambientais',d:'CO₂, água, energia, resíduos.'},
+        {t:'Indicadores Sociais',d:'Vidas beneficiadas, empregos.'},
+        {t:'KPIs',d:'Métricas prioritárias de desempenho.'},
+        {t:'Avaliação de Impacto',d:'Antes e depois, grupos de controle.'}
+      ]},
+      {id:'m12',icon:'💻',title:'Módulo 12 – Tecnologia e Sustentabilidade',topics:[
+        {t:'IoT',d:'Sensores, monitoramento ambiental, smart cities.'},
+        {t:'IA Verde',d:'Otimização de rotas, detecção de desmatamento.'},
+        {t:'Smart Cities',d:'Transporte, iluminação, gestão inteligente.'},
+        {t:'Energias e Tech',d:'Painéis eficientes, baterias, hidrogênio verde.'}
+      ]},
+      {id:'m13',icon:'⚡',title:'Módulo 13 – Energias Renováveis',topics:[
+        {t:'Solar',d:'Painéis fotovoltaicos, coletores térmicos.'},
+        {t:'Eólica',d:'Turbinas, parques no Nordeste.'},
+        {t:'Biomassa',d:'Bagaço de cana, biogás.'},
+        {t:'Hidrelétrica',d:'65% da matriz elétrica brasileira.'},
+        {t:'Hidrogênio Verde',d:'Eletrólise com energia renovável.'}
+      ]},
+      {id:'m14',icon:'🌎',title:'Módulo 14 – Casos Reais',topics:[
+        {t:'Natura',d:'Cosméticos sustentáveis, sociobiodiversidade.'},
+        {t:'Patagonia',d:'1% para causas ambientais, ativismo.'},
+        {t:'Itaipu',d:'Maior geradora de energia limpa do mundo.'},
+        {t:'Cooperativas de Reciclagem',d:'Inclusão social e serviço ambiental.'}
+      ]},
+      {id:'m15',icon:'📚',title:'Módulo 15 – Conceitos Importantes',topics:[
+        {t:'Pegada de Carbono',d:'Total de gases emitidos por atividade.'},
+        {t:'Economia Verde',d:'Bem-estar com redução de riscos ambientais.'},
+        {t:'Créditos de Carbono',d:'Certificados de redução de CO₂.'},
+        {t:'Bioeconomia',d:'Uso sustentável de recursos biológicos.'}
+      ]},
+      {id:'m16',icon:'📖',title:'Módulo 16 – Glossário',topics:[
+        {t:'Glossário',d:'Antropoceno, Bioma, Compliance, Greenwashing, Stakeholders, Triple Bottom Line, Upcycling, Zero Waste.'}
+      ]},
+      {id:'m17',icon:'🧠',title:'Módulo 17 – Mapas Mentais',topics:[
+        {t:'Mapas Mentais',d:'Ferramentas visuais radiais para organizar informações. Use Canva, MindMeister, Coggle.'}
+      ]},
+      {id:'m18',icon:'📋',title:'Módulo 18 – Resumos',topics:[
+        {t:'Resumo Geral',d:'A Prática Formativa integra ensino, pesquisa e extensão. Sustentabilidade tem 3 pilares. Agenda 2030 traz 17 ODS. ESG orienta investimentos. Tecnologia é aliada.'}
+      ]},
+      {id:'m19',icon:'📇',title:'Módulo 19 – Flashcards',topics:[],isFlashcards:true},
+      {id:'m20',icon:'🎓',title:'Módulo 20 – Simulados',topics:[],isQuiz:true},
+      {id:'m21',icon:'🚀',title:'Módulo 21 – Projetos Práticos',topics:[
+        {t:'Coleta Seletiva em Escola',d:'Instalar lixeiras, capacitar alunos, monitorar.'},
+        {t:'Horta Comunitária',d:'Cultivo coletivo, alimentação saudável.'},
+        {t:'Educação Ambiental para Crianças',d:'Oficinas lúdicas, teatro, jogos.'},
+        {t:'Plantio de Árvores',d:'Espécies nativas, reflorestamento.'},
+        {t:'Economia de Energia',d:'Auditoria, LED, sensores.'}
+      ]}
+    ];
+
+    const FLASHCARDS = [
+      {q:'O que é Extensão Universitária?',a:'Processo educativo que articula ensino e pesquisa com as demandas da sociedade.'},
+      {q:'Quais são os 3 pilares da sustentabilidade?',a:'Ambiental, Social e Econômico.'},
+      {q:'O que significa ESG?',a:'Environmental, Social and Governance.'},
+      {q:'O que é Economia Circular?',a:'Modelo que visa eliminar resíduos e maximizar o uso de recursos.'},
+      {q:'Quantos ODS existem?',a:'17 Objetivos de Desenvolvimento Sustentável.'},
+      {q:'O que é Design Thinking?',a:'Abordagem centrada no ser humano para resolver problemas.'},
+      {q:'O que é Logística Reversa?',a:'Retorno de produtos do consumidor ao fabricante para reciclagem.'},
+      {q:'O que é Pegada de Carbono?',a:'Medida de CO₂ emitido por uma atividade.'},
+      {q:'O que é Hidrogênio Verde?',a:'Hidrogênio produzido a partir de fontes renováveis.'},
+      {q:'O que é a PNRS?',a:'Política Nacional de Resíduos Sólidos (Lei 12.305/2010).'},
+      {q:'O que é Greenwashing?',a:'Marketing ambiental enganoso.'},
+      {q:'O que são Créditos de Carbono?',a:'Certificados de redução de uma tonelada de CO₂.'},
+      {q:'O que é a Agenda 2030?',a:'Plano global da ONU com 17 ODS.'}
+    ];
+
+    const QUIZ = [
+      {q:'Qual é o principal objetivo da extensão universitária?',opts:['Gerar lucro','Articular ensino, pesquisa e demandas sociais','Substituir o ensino','Fazer propaganda'],correct:1},
+      {q:'Quantos ODS compõem a Agenda 2030?',opts:['10','15','17','20'],correct:2},
+      {q:'O que significa a letra "E" em ESG?',opts:['Econômico','Environmental','Educação','Estratégia'],correct:1},
+      {q:'Qual NÃO é um pilar da sustentabilidade?',opts:['Ambiental','Social','Econômico','Tecnológico'],correct:3},
+      {q:'O que é compostagem?',opts:['Queima de resíduos','Decomposição de matéria orgânica','Reciclagem de plástico','Coleta de lixo'],correct:1},
+      {q:'Qual empresa brasileira é referência em sustentabilidade?',opts:['Natura','Amazon','Apple','Google'],correct:0},
+      {q:'O que é Economia Circular?',opts:['Economia sem lucro','Modelo linear','Eliminar resíduos e reutilizar','Economia digital'],correct:2},
+      {q:'Qual é uma fonte de energia renovável?',opts:['Carvão','Petróleo','Energia Solar','Gás Natural'],correct:2},
+      {q:'O que é Inovação Social?',opts:['Tecnologia cara','Soluções para problemas sociais','Marketing digital','Automação'],correct:1},
+      {q:'O que é a PNRS?',opts:['Política de Recursos Sociais','Política de Resíduos Sólidos','Programa de Reciclagem','Plano de Resíduos'],correct:1}
+    ];
+
+    let currentModule = null;
+    let userData = {};
+    let allData = [];
+
+    const handler = {
+      onDataChanged(data) {
+        allData = data;
+        userData = {};
+        data.forEach(r => { userData[r.module_id] = r; });
+        updateProgress();
+        renderGrid();
+        if (currentModule) renderContent();
+      }
+    };
+
+    async function initApp() {
+      const res = await window.dataSdk.init(handler);
+      if (!res.isOk) { renderGrid(); }
+    }
+
+    function updateProgress() {
+      const completed = Object.values(userData).filter(r => r.completed).length;
+      document.getElementById('progress-text').textContent = `${completed}/21`;
+      document.getElementById('progress-bar').style.width = `${(completed/21)*100}%`;
+    }
+
+    function renderGrid() {
+      const search = (document.getElementById('search-input').value || '').toLowerCase();
+      const grid = document.getElementById('module-grid');
+      const filtered = MODULES.filter(m => {
+        if (!search) return true;
+        return m.title.toLowerCase().includes(search) || m.topics.some(t => t.t.toLowerCase().includes(search));
+      });
+      grid.innerHTML = filtered.map(m => {
+        const d = userData[m.id];
+        const done = d && d.completed;
+        const fav = d && d.favorited;
+        return `<button onclick="openModule('${m.id}')" class="module-btn card-bg border-2 rounded-xl p-5 text-left flex flex-col gap-2 ${done ? 'completed-mod' : ''}" style="border-color:${done ? 'var(--accent)' : 'var(--border)'}">
+          <div class="flex items-center justify-between w-full">
+            <span class="text-2xl">${m.icon}</span>
+            <div class="flex gap-1">
+              ${done ? '<span class="text-xs accent-text font-semibold px-2 py-0.5 rounded-full accent-light">✓ Concluído</span>' : ''}
+              ${fav ? '<span class="text-xs">⭐</span>' : ''}
+            </div>
+          </div>
+          <h3 class="font-semibold text-sm leading-tight" style="color:var(--text)">${m.title}</h3>
+          <p class="text-xs text-secondary">${m.topics.length > 0 ? m.topics.length + ' tópicos' : m.isFlashcards ? 'Flashcards' : m.isQuiz ? 'Quiz' : ''}</p>
+        </button>`;
+      }).join('');
+    }
+
+    function openModule(id) {
+      currentModule = id;
+      document.body.classList.remove('view-home');
+      document.body.classList.add('view-module');
+      renderContent();
+      saveAccess(id);
+      window.scrollTo(0, 0);
+    }
+
+    function goHome() {
+      currentModule = null;
+      document.body.classList.remove('view-module');
+      document.body.classList.add('view-home');
+      renderGrid();
+    }
+
+    async function saveAccess(id) {
+      const existing = userData[id];
+      if (existing) {
+        await window.dataSdk.update({...existing, last_accessed: new Date().toISOString()});
+      } else {
+        if (allData.length >= 999) return;
+        await window.dataSdk.create({module_id: id, completed: false, favorited: false, quiz_score: 0, last_accessed: new Date().toISOString()});
+      }
+    }
+
+    async function toggleComplete(id) {
+      const existing = userData[id];
+      if (existing) {
+        await window.dataSdk.update({...existing, completed: !existing.completed});
+      } else {
+        if (allData.length >= 999) return;
+        await window.dataSdk.create({module_id: id, completed: true, favorited: false, quiz_score: 0, last_accessed: new Date().toISOString()});
+      }
+    }
+
+    async function toggleFavorite(id) {
+      const existing = userData[id];
+      if (existing) {
+        await window.dataSdk.update({...existing, favorited: !existing.favorited});
+      } else {
+        if (allData.length >= 999) return;
+        await window.dataSdk.create({module_id: id, completed: false, favorited: true, quiz_score: 0, last_accessed: new Date().toISOString()});
+      }
+    }
+
+    function renderContent() {
+      const m = MODULES.find(x => x.id === currentModule);
+      const d = userData[m.id];
+      const container = document.getElementById('module-content');
+
+      if (m.isFlashcards) { renderFlashcards(container, m); return; }
+      if (m.isQuiz) { renderQuiz(container, m); return; }
+
+      const favActive = d && d.favorited ? 'accent-text' : 'text-secondary';
+      const doneActive = d && d.completed ? 'accent-text' : 'text-secondary';
+
+      container.innerHTML = `
+        <div class="mb-6">
+          <div class="flex items-start justify-between mb-5 gap-3">
+            <h2 class="font-bold text-xl">${m.icon} ${m.title}</h2>
+            <div class="flex gap-2 flex-shrink-0">
+              <button onclick="toggleFavorite('${m.id}')" class="${favActive} hover:opacity-70 p-2 rounded-lg card-bg border" title="Favoritar"><i data-lucide="star" style="width:18px;height:18px"></i></button>
+              <button onclick="toggleComplete('${m.id}')" class="${doneActive} hover:opacity-70 p-2 rounded-lg card-bg border" title="Concluído"><i data-lucide="check-circle" style="width:18px;height:18px"></i></button>
+            </div>
+          </div>
+          <div class="space-y-4">
+            ${m.topics.map((t, i) => `
+              <div class="topic-card card-bg border rounded-xl p-5">
+                <h3 class="font-semibold text-base mb-2">${i+1}. ${t.t}</h3>
+                <p class="text-sm text-secondary leading-relaxed">${t.d}</p>
+              </div>`).join('')}
+          </div>
+        </div>`;
+      lucide.createIcons();
+    }
+
+    function renderFlashcards(container) {
+      container.innerHTML = `
+        <div class="mb-6">
+          <h2 class="font-bold text-xl mb-2">📇 Flashcards</h2>
+          <p class="text-sm text-secondary mb-4">Clique no card para virar</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            ${FLASHCARDS.map(f => `
+              <div class="flip-card" style="height:160px" onclick="this.classList.toggle('flipped')">
+                <div class="flip-inner">
+                  <div class="flip-front card-bg border rounded-xl font-medium text-sm p-4">${f.q}</div>
+                  <div class="flip-back accent-light border rounded-xl text-sm p-4" style="border-color:var(--border)">${f.a}</div>
+                </div>
+              </div>`).join('')}
+          </div>
+        </div>`;
+    }
+
+    function renderQuiz(container) {
+      const d = userData['m20'];
+      quizAnswers = {};
+      container.innerHTML = `
+        <div class="mb-6">
+          <h2 class="font-bold text-xl mb-2">🎓 Simulado</h2>
+          ${d && d.quiz_score > 0 ? `<p class="text-sm accent-text mb-4">Última pontuação: ${d.quiz_score}/10</p>` : ''}
+          <div id="quiz-area" class="space-y-5">
+            ${QUIZ.map((q, i) => `
+              <div class="quiz-q card-bg border rounded-xl p-4" data-idx="${i}">
+                <p class="font-medium text-sm mb-3">${i+1}. ${q.q}</p>
+                <div class="space-y-2">
+                  ${q.opts.map((o, j) => `<button class="quiz-opt w-full text-left px-3 py-2 rounded-lg border text-sm hover:opacity-80" style="background:var(--bg2);border-color:var(--border)" onclick="selectOpt(${i},${j},this)">${o}</button>`).join('')}
+                </div>
+              </div>`).join('')}
+          </div>
+          <button onclick="submitQuiz()" class="mt-6 px-6 py-3 rounded-xl font-semibold text-white accent-bg hover:opacity-90">Corrigir Simulado</button>
+          <div id="quiz-result" class="mt-4 font-semibold text-lg"></div>
+        </div>`;
+    }
+
+    let quizAnswers = {};
+    function selectOpt(qIdx, optIdx, el) {
+      const parent = el.closest('.quiz-q');
+      parent.querySelectorAll('.quiz-opt').forEach(b => { b.style.background = 'var(--bg2)'; b.style.borderColor = 'var(--border)'; });
+      el.style.background = 'var(--accent2)';
+      el.style.borderColor = 'var(--accent)';
+      quizAnswers[qIdx] = optIdx;
+    }
+
+    async function submitQuiz() {
+      let score = 0;
+      QUIZ.forEach((q, i) => {
+        if (quizAnswers[i] === q.correct) score++;
+        const parent = document.querySelector(`.quiz-q[data-idx="${i}"]`);
+        const opts = parent.querySelectorAll('.quiz-opt');
+        opts[q.correct].style.background = '#dcfce7';
+        opts[q.correct].style.borderColor = '#16a34a';
+        if (quizAnswers[i] !== undefined && quizAnswers[i] !== q.correct) {
+          opts[quizAnswers[i]].style.background = '#fee2e2';
+          opts[quizAnswers[i]].style.borderColor = '#dc2626';
+        }
+      });
+      document.getElementById('quiz-result').textContent = `Resultado: ${score}/10`;
+      const existing = userData['m20'];
+      if (existing) {
+        await window.dataSdk.update({...existing, quiz_score: score, completed: true});
+      } else {
+        if (allData.length < 999) await window.dataSdk.create({module_id:'m20', completed: true, favorited: false, quiz_score: score, last_accessed: new Date().toISOString()});
+      }
+    }
+
+    function filterHome() { renderGrid(); }
+
+    function toggleDark() { document.body.classList.toggle('dark-mode'); }
+
+    initApp();
+    renderGrid();
+    lucide.createIcons();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a116c229375fcdc3',t:'MTc4MjQxOTcyMy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script>
+</body></html>
